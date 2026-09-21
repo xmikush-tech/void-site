@@ -11,23 +11,23 @@
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --bg-deep: #030306;
-    --bg: #08080e;
-    --bg-card: #0a0a14;
-    --bg-card-hover: #0e0e1c;
-    --border: #141428;
-    --border-glow: #2d1b69;
-    --text: #e8e6f0;
-    --text-dim: #7a7890;
-    --text-muted: #3e3c52;
-    --accent: #8b5cf6;
-    --accent-bright: #a78bfa;
-    --accent-dim: #6d43d8;
-    --accent-glow: rgba(139, 92, 246, 0.12);
-    --accent-glow-strong: rgba(139, 92, 246, 0.25);
+    --bg-deep: #020204;
+    --bg: #0a0a0c;
+    --bg-card: #111113;
+    --bg-card-hover: #1a1a1e;
+    --border: #2a2a2e;
+    --border-glow: #6b5a00;
+    --text: #f0edd8;
+    --text-dim: #8a8770;
+    --text-muted: #4a4838;
+    --accent: #f5c518;
+    --accent-bright: #ffd84d;
+    --accent-dim: #c99e00;
+    --accent-glow: rgba(245, 197, 24, 0.12);
+    --accent-glow-strong: rgba(245, 197, 24, 0.25);
     --green: #34d399;
     --red: #f87171;
-    --gradient: linear-gradient(135deg, #7c3aed, #a855f7, #c084fc);
+    --gradient: linear-gradient(135deg, #c99e00, #f5c518, #ffd84d);
   }
 
   html { scroll-behavior: smooth; }
@@ -133,9 +133,9 @@
     font-weight: 600;
     font-size: 13px;
     transition: all 0.3s;
-    box-shadow: 0 2px 20px rgba(139,92,246,0.3);
+    box-shadow: 0 2px 20px rgba(245,197,24,0.3);
   }
-  .btn-nav:hover { background: var(--accent-bright); transform: translateY(-1px); box-shadow: 0 4px 30px rgba(139,92,246,0.4); }
+  .btn-nav:hover { background: var(--accent-bright); transform: translateY(-1px); box-shadow: 0 4px 30px rgba(245,197,24,0.4); }
   .btn-nav::after { display: none !important; }
 
   .hamburger {
@@ -213,8 +213,8 @@
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+      linear-gradient(rgba(245, 197, 24, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 197, 24, 0.04) 1px, transparent 1px);
     background-size: 60px 60px;
     mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 100%);
     -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 100%);
@@ -245,8 +245,8 @@
     animation: badge-glow 3s ease-in-out infinite;
   }
   @keyframes badge-glow {
-    0%, 100% { box-shadow: 0 0 20px rgba(139,92,246,0.1); }
-    50% { box-shadow: 0 0 40px rgba(139,92,246,0.25); }
+    0%, 100% { box-shadow: 0 0 20px rgba(245,197,24,0.1); }
+    50% { box-shadow: 0 0 40px rgba(245,197,24,0.25); }
   }
   .pulse-dot {
     width: 8px; height: 8px;
@@ -333,12 +333,12 @@
   .btn-primary {
     background: var(--accent);
     color: #fff;
-    box-shadow: 0 4px 30px var(--accent-glow-strong), 0 0 0 1px rgba(139,92,246,0.3);
+    box-shadow: 0 4px 30px var(--accent-glow-strong), 0 0 0 1px rgba(245,197,24,0.3);
   }
   .btn-primary:hover {
     background: var(--accent-bright);
     transform: translateY(-3px);
-    box-shadow: 0 12px 60px var(--accent-glow-strong), 0 0 0 1px rgba(139,92,246,0.5);
+    box-shadow: 0 12px 60px var(--accent-glow-strong), 0 0 0 1px rgba(245,197,24,0.5);
   }
   .btn-outline {
     background: transparent;
@@ -444,7 +444,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(139,92,246,0.08), transparent 60%);
+    background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(245,197,24,0.08), transparent 60%);
     opacity: 0;
     transition: opacity 0.3s;
   }
@@ -462,7 +462,7 @@
     border-color: var(--border-glow);
     background: var(--bg-card-hover);
     transform: translateY(-6px);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 40px rgba(139,92,246,0.06);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 40px rgba(245,197,24,0.06);
   }
   .feat:hover::after { opacity: 1; }
 
@@ -470,7 +470,7 @@
     width: 52px; height: 52px;
     border-radius: 14px;
     background: var(--accent-glow);
-    border: 1px solid rgba(139,92,246,0.15);
+    border: 1px solid rgba(245,197,24,0.15);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -480,8 +480,8 @@
   }
   .feat:hover .feat-icon {
     background: var(--accent-glow-strong);
-    border-color: rgba(139,92,246,0.3);
-    box-shadow: 0 0 30px rgba(139,92,246,0.15);
+    border-color: rgba(245,197,24,0.3);
+    box-shadow: 0 0 30px rgba(245,197,24,0.15);
   }
   .feat h3 {
     font-size: 17px;
@@ -536,7 +536,7 @@
   }
   .step:hover .step-num {
     border-color: var(--accent);
-    box-shadow: 0 0 30px rgba(139,92,246,0.2);
+    box-shadow: 0 0 30px rgba(245,197,24,0.2);
     background: var(--accent-glow);
   }
   .step h3 {
@@ -567,7 +567,7 @@
   }
   .terminal-wrap:hover {
     border-color: var(--border-glow);
-    box-shadow: 0 20px 80px rgba(0,0,0,0.5), 0 0 60px rgba(139,92,246,0.06);
+    box-shadow: 0 20px 80px rgba(0,0,0,0.5), 0 0 60px rgba(245,197,24,0.06);
   }
   .terminal-bar {
     display: flex;
@@ -626,7 +626,7 @@
   }
   .price-card.pop {
     border-color: var(--accent);
-    box-shadow: 0 0 80px rgba(139,92,246,0.12);
+    box-shadow: 0 0 80px rgba(245,197,24,0.12);
     transform: scale(1.03);
   }
   .price-card.pop .price-label {
@@ -644,7 +644,7 @@
     text-transform: uppercase;
   }
   .price-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
-  .price-card.pop:hover { transform: scale(1.03) translateY(-8px); box-shadow: 0 20px 80px rgba(139,92,246,0.15); }
+  .price-card.pop:hover { transform: scale(1.03) translateY(-8px); box-shadow: 0 20px 80px rgba(245,197,24,0.15); }
 
   .price-tier {
     font-size: 13px;
@@ -1213,11 +1213,6 @@
             <div class="dash-field-value green">Bound — 1/1 PC</div>
           </div>
         </div>
-        <div class="dash-cmd">
-          <div class="dash-cmd-label">⚡ Launch Command — paste in PowerShell</div>
-          <div class="dash-cmd-value" id="cmdValue">powershell -w hidden -ep bypass -e SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoA...</div>
-          <button class="copy-btn" onclick="copyCmd(this)">COPY</button>
-        </div>
       </div>
     </div>
   </div>
@@ -1331,7 +1326,7 @@
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(139, 92, 246, ${p.o})`;
+      ctx.fillStyle = `rgba(245, 197, 24, ${p.o})`;
       ctx.fill();
 
       // Connect nearby particles
@@ -1342,7 +1337,7 @@
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(139, 92, 246, ${0.06 * (1 - d / 120)})`;
+          ctx.strokeStyle = `rgba(245, 197, 24, ${0.06 * (1 - d / 120)})`;
           ctx.lineWidth = 0.5;
           ctx.stroke();
         }
