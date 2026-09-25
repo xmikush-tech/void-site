@@ -249,6 +249,18 @@
   .modal-price { font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--text-muted); margin-bottom:24px; }
   .modal-price span { color:var(--text); font-size:15px; font-weight:700; }
   .modal-actions { display:flex; gap:10px; margin-top:auto; }
+  .modal-plans { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:auto; }
+  .plan-btn {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:4px; padding:14px 10px; border:1px solid var(--border);
+    border-radius:9px; text-decoration:none; color:var(--text);
+    background:rgba(255,255,255,0.03); transition:all 0.2s;
+  }
+  .plan-btn:hover { border-color:var(--border-glow); background:rgba(255,255,255,0.07); transform:translateY(-2px); }
+  .plan-btn-featured { border-color:rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); }
+  .plan-btn-featured:hover { border-color:rgba(255,255,255,0.4); }
+  .plan-label { font-size:10px; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); font-weight:700; }
+  .plan-price { font-size:20px; font-weight:900; letter-spacing:-0.5px; }
   .modal-close {
     position:absolute; top:16px; right:16px;
     width:32px; height:32px; border-radius:50%;
@@ -336,10 +348,22 @@
         <li>Web panel — control from phone</li>
         <li>Zero footprint, auto trace wipe</li>
       </ul>
-      <div class="modal-price">Starting at <span>€8 / week</span> · €20 / month · €50 lifetime</div>
-      <div class="modal-actions">
-        <a href="https://payhip.com/b/cD24Y" target="_blank" class="btn btn-primary" style="flex:1;justify-content:center">Buy Now</a>
-        <button onclick="closeModalDirect()" class="btn btn-outline">Close</button>
+      <div class="modal-plans">
+        <a href="https://payhip.com/b/HQP71" target="_blank" class="plan-btn">
+          <span class="plan-label">Weekly</span>
+          <span class="plan-price">€8</span>
+        </a>
+        <a href="https://payhip.com/b/cD24Y" target="_blank" class="plan-btn">
+          <span class="plan-label">Monthly</span>
+          <span class="plan-price">€20</span>
+        </a>
+        <a href="https://payhip.com/b/A8jN3" target="_blank" class="plan-btn plan-btn-featured">
+          <span class="plan-label">Lifetime</span>
+          <span class="plan-price">€50</span>
+        </a>
+      </div>
+      <div class="modal-actions" style="margin-top:12px">
+        <button onclick="closeModalDirect()" class="btn btn-outline" style="width:100%">Close</button>
       </div>
     </div>
   </div>
