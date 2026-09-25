@@ -40,13 +40,18 @@
     padding: 0 28px; gap: 16px; flex-shrink: 0;
   }
   .nav-logo {
-    display: flex; align-items: center;
-    text-decoration: none;
+    display: flex; align-items: center; gap: 0px;
+    text-decoration: none; color: var(--text);
+    font-family: 'Inter', sans-serif; font-weight: 900;
+    font-size: 22px; letter-spacing: 6px; text-transform: uppercase;
   }
-  .nav-logo img {
-    height: 36px; width: auto; object-fit: contain;
-    filter: brightness(1.05);
+  .nav-logo-bh {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; position: relative; margin: 0 1px;
   }
+  .nav-logo-bh svg { overflow: visible; }
+  @keyframes bh-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .bh-disk { transform-origin: 14px 14px; animation: bh-spin 4s linear infinite; }
   .nav-back {
     margin-left: auto; font-size: 12px; color: var(--text-muted);
     text-decoration: none; transition: color 0.2s;
@@ -236,7 +241,22 @@
 <!-- NAV -->
 <div class="nav">
   <a href="index.html" class="nav-logo">
-    <img src="void-logo.webp" alt="VOID">
+    V<span class="nav-logo-bh">
+      <svg width="28" height="28" viewBox="0 0 28 28">
+        <!-- glow outer ring -->
+        <circle cx="14" cy="14" r="12" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+        <!-- accretion disk rotating -->
+        <g class="bh-disk">
+          <ellipse cx="14" cy="14" rx="13" ry="4" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" transform="rotate(-35 14 14)"/>
+          <ellipse cx="14" cy="14" rx="11" ry="3" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="0.8" transform="rotate(-35 14 14)"/>
+        </g>
+        <!-- black hole core -->
+        <circle cx="14" cy="14" r="7" fill="#000"/>
+        <!-- inner glow ring -->
+        <circle cx="14" cy="14" r="7.5" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="0.8"/>
+        <circle cx="14" cy="14" r="9" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.6"/>
+      </svg>
+    </span>ID
   </a>
   <a href="index.html" class="nav-back">← Back to site</a>
 </div>
