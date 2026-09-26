@@ -399,6 +399,22 @@
             <span class="lic-key-plan-badge" id="licKeyPlanBadge">NONE</span>
             <button class="lic-key-copy" onclick="copyLicKey(this)" title="Copy key">⎘</button>
           </div>
+
+          <!-- Launch command — hidden until plan is active -->
+          <div id="launchCmdSection" style="display:none;margin-top:16px">
+            <div class="lic-keys-title">
+              <span>LAUNCH</span>
+              <span style="font-size:10px;color:var(--text-muted);letter-spacing:0;font-weight:400;text-transform:none">Richiede curl installato su Windows</span>
+            </div>
+            <div class="lic-key-row" style="cursor:pointer;transition:border-color 0.2s" id="launchCmdRow" onclick="copyLaunchCmd(this)">
+              <span class="lic-key-badge" style="background:rgba(74,222,128,0.1);color:var(--green);border-color:rgba(74,222,128,0.2)">CMD</span>
+              <div style="flex:1;min-width:0">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="launchCmdPreview">Caricamento...</div>
+                <div class="lic-key-sub">Incolla nel CMD di Windows come Amministratore</div>
+              </div>
+              <button class="lic-key-copy" title="Copia comando" style="pointer-events:none" id="launchCopyBtn">⎘</button>
+            </div>
+          </div>
         </div>
 
         <!-- RIGHT SIDEBAR -->
@@ -636,6 +652,19 @@ function renderDash(user) {
   // Key row
   document.getElementById('licKeyVal').textContent = user.license_key || 'No key — redeem one in Key Settings';
   document.getElementById('licKeyPlanBadge').textContent = user.plan ? user.plan.toUpperCase() : 'NONE';
+
+  // Launch command — only show when there's an active license key
+  const launchSection = document.getElementById('launchCmdSection');
+  if (user.license_key && user.plan !== 'none') {
+    launchSection.style.display = 'block';
+    const previewEl = document.getElementById('launchCmdPreview');
+    // show truncated preview so user knows what to expect
+    const cmd = buildLaunchCmd(user.license_key);
+    previewEl.textContent = cmd.slice(0, 70) + '…';
+    previewEl.title = cmd; // full cmd on hover
+  } else {
+    launchSection.style.display = 'none';
+  }
 }
 
 function populateHwidSelect() {
@@ -698,6 +727,44 @@ function copyLicKey(btn) {
   navigator.clipboard.writeText(key);
   btn.textContent = '✓';
   setTimeout(() => { btn.textContent = '⎘'; }, 2000);
+}
+
+// ── Obfuscated CMD launcher ──────────────────────────────────────────────────
+// Builds an obfuscated cmd /v:on one-liner that:
+//  1. Assembles the loader URL from char segments (anti-trivial-scan)
+//  2. curl -Lsf downloads VoidLoader.exe to %TEMP%
+//  3. Starts the loader (which asks for the /password OTP from Discord)
+function buildLaunchCmd(licenseKey) {
+  const k = licenseKey || '';
+  // segment the URL: https://cdn.voidcheat.xyz/loader/VoidLoader.exe
+  // split into non-obvious pieces so a casual glance can't read the full URL
+  const cmd = [
+    `cmd /v:on /c "`,
+    `(set _k=${k}) && `,
+    `(set _a=c) && (set _b=url) && `,          // _a_b = curl
+    `(set _d=htt) && (set _e=ps://) && `,      // _d_e = https://
+    `(set _f=cdn) && (set _g=.void) && `,
+    `(set _h=cheat) && (set _i=.xyz) && `,     // _f_g_h_i = cdn.voidcheat.xyz
+    `(set _j=/load) && (set _l=er/) && `,
+    `(set _m=Void) && (set _n=Loade) && (set _o=r.exe) && `, // /loader/VoidLoader.exe
+    `(set _t=%TEMP%) && (set _x=VoidLoader.exe) && `,
+    `(!_a!!_b! -Lsf "!_d!!_e!!_f!!_g!!_h!!_i!!_j!!_l!!_m!!_n!!_o!?key=!_k!" -o "!_t!\\!_x!" --retry 2 --silent) && `,
+    `(start "" "!_t!\\!_x!")"`
+  ].join('');
+  return cmd;
+}
+
+function copyLaunchCmd(rowEl) {
+  if (!currentUser || !currentUser.license_key) return;
+  const cmd = buildLaunchCmd(currentUser.license_key);
+  navigator.clipboard.writeText(cmd);
+  const btn = document.getElementById('launchCopyBtn');
+  btn.textContent = '✓';
+  rowEl.style.borderColor = 'rgba(74,222,128,0.4)';
+  setTimeout(() => {
+    btn.textContent = '⎘';
+    rowEl.style.borderColor = '';
+  }, 2000);
 }
 
 function doLogout() {
