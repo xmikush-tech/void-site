@@ -109,37 +109,94 @@
   .page-title { font-size: 28px; font-weight: 800; letter-spacing: -1px; margin-bottom: 6px; }
   .page-sub { font-size: 14px; color: var(--text-dim); margin-bottom: 36px; }
 
-  /* ── OVERVIEW GRID ── */
-  .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-  .dash-item {
+  /* ── OVERVIEW NEW ── */
+  .ov-layout { display: flex; gap: 20px; align-items: flex-start; }
+  .ov-left { flex: 1; min-width: 0; }
+  .ov-right { width: 220px; flex-shrink: 0; }
+
+  .ov-greeting { font-size: 26px; font-weight: 900; letter-spacing: -1px; margin-bottom: 4px; text-transform: uppercase; }
+  .ov-greeting-sub { font-size: 13px; color: var(--text-dim); margin-bottom: 24px; }
+
+  /* license card */
+  .lic-card {
     background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 10px; padding: 16px 20px; transition: border-color 0.2s;
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
   }
-  .dash-item:hover { border-color: var(--border-bright); }
-  .dash-item .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 8px; font-weight: 700; }
-  .dash-item .val { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; word-break: break-all; }
-  .val.green { color: var(--green); }
-  .val.white { color: var(--text); }
-
-  .status-badge {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 11px; font-weight: 700; color: var(--green);
-    text-transform: uppercase; letter-spacing: 1.5px;
+  .lic-card-tags { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tag {
+    font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px;
+    padding: 3px 10px; border-radius: 4px;
   }
-  .sdot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); animation: sdot-ping 2s ease infinite; }
-  @keyframes sdot-ping { 0%,100%{ box-shadow: 0 0 0 0 rgba(74,222,128,0.5); } 50%{ box-shadow: 0 0 0 5px rgba(74,222,128,0); } }
-  .sdot.expired { background: var(--red); box-shadow: 0 0 6px var(--red); animation: none; }
+  .tag-product { background: rgba(88,101,242,0.2); color: #818cf8; border: 1px solid rgba(88,101,242,0.3); }
+  .tag-active { background: rgba(74,222,128,0.15); color: var(--green); border: 1px solid rgba(74,222,128,0.3); }
+  .tag-expired { background: rgba(248,113,113,0.15); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
 
-  .key-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .copy-key {
-    background: var(--text); color: #000; border: none;
-    padding: 4px 12px; border-radius: 5px; font-size: 10px; font-weight: 800;
-    cursor: pointer; letter-spacing: 1px; transition: all 0.2s; flex-shrink: 0;
+  .lic-name { font-size: 18px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .lic-plan { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 16px; font-weight: 700; }
+
+  .lic-progress-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-dim); margin-bottom: 6px; }
+  .lic-bar-wrap { background: var(--border); border-radius: 4px; height: 5px; overflow: hidden; margin-bottom: 8px; }
+  .lic-bar { height: 100%; border-radius: 4px; background: var(--amber); transition: width 0.6s ease; }
+  .lic-days-left { font-size: 12px; color: var(--text-muted); }
+
+  /* license keys section */
+  .lic-keys-title {
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 2px; color: var(--text-muted); margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between;
   }
-  .copy-key:hover { opacity: 0.85; }
-  .copy-key.copied { background: var(--green); color: #000; }
+  .lic-key-row {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 18px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .lic-key-badge {
+    font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+    padding: 2px 8px; border-radius: 4px; white-space: nowrap; flex-shrink: 0;
+    background: rgba(88,101,242,0.15); color: #818cf8; border: 1px solid rgba(88,101,242,0.25);
+  }
+  .lic-key-sub { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+  .lic-key-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text); flex: 1; }
+  .lic-key-plan-badge {
+    font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+    padding: 2px 8px; border-radius: 4px; white-space: nowrap; flex-shrink: 0;
+    background: rgba(74,222,128,0.1); color: var(--green); border: 1px solid rgba(74,222,128,0.2);
+  }
+  .lic-key-copy {
+    background: transparent; border: none; color: var(--text-muted);
+    cursor: pointer; font-size: 16px; padding: 0 4px; transition: color 0.2s; flex-shrink: 0;
+  }
+  .lic-key-copy:hover { color: var(--text); }
 
-  .action-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  /* right sidebar */
+  .ov-sidebar-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .ov-avatar {
+    width: 64px; height: 64px; border-radius: 50%; background: var(--bg-card2);
+    border: 2px solid var(--border); display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin: 0 auto;
+  }
+  .ov-meta { display: flex; flex-direction: column; gap: 6px; }
+  .ov-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .ov-meta-label { color: var(--text-dim); }
+  .ov-meta-val { color: var(--text); font-weight: 600; font-size: 12px; text-align: right; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ov-licenses-count { text-align: center; }
+  .ov-licenses-num { font-size: 36px; font-weight: 900; line-height: 1; }
+  .ov-licenses-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); font-weight: 700; margin-top: 2px; }
+  .ov-divider { height: 1px; background: var(--border); }
+
+  .ov-btn {
+    width: 100%; padding: 11px 16px; border-radius: 8px; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; font-family: inherit; display: flex;
+    align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+    border: 1px solid var(--border); background: var(--bg-card2); color: var(--text);
+  }
+  .ov-btn:hover { border-color: var(--border-bright); background: rgba(255,255,255,0.06); }
+  .ov-btn-danger { border-color: rgba(248,113,113,0.2); color: var(--red); background: transparent; }
+  .ov-btn-danger:hover { background: rgba(248,113,113,0.06); border-color: rgba(248,113,113,0.35); }
+
   .btn-outline {
     padding: 10px 20px; background: transparent; color: var(--text-dim);
     font-weight: 600; font-size: 12px; border: 1px solid var(--border);
@@ -149,6 +206,18 @@
   .btn-outline:hover { border-color: var(--border-bright); color: var(--text); }
   .btn-danger { border-color: rgba(248,113,113,0.2); color: var(--red); }
   .btn-danger:hover { background: rgba(248,113,113,0.06); border-color: rgba(248,113,113,0.4); }
+
+  .key-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .copy-key {
+    background: var(--text); color: #000; border: none;
+    padding: 4px 12px; border-radius: 5px; font-size: 10px; font-weight: 800;
+    cursor: pointer; letter-spacing: 1px; transition: all 0.2s; flex-shrink: 0;
+  }
+  .copy-key:hover { opacity: 0.85; }
+  .copy-key.copied { background: var(--green); color: #000; }
+  .action-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) { .ov-layout { flex-direction: column; } .ov-right { width: 100%; } }
 
   /* ── KEY SETTINGS ── */
   .ks-section { margin-bottom: 16px; }
@@ -292,47 +361,73 @@
 
     <!-- OVERVIEW -->
     <div id="overviewBox">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px">
-        <div>
-          <div class="page-title">OVERVIEW</div>
-          <div class="page-sub">Your active license and account summary</div>
-        </div>
-        <div class="status-badge">
-          <div class="sdot" id="statusDot"></div>
-          <span id="statusText">ACTIVE</span>
-        </div>
-      </div>
+      <div class="ov-layout">
 
-      <div class="dash-grid">
-        <div class="dash-item">
-          <div class="lbl">Username</div>
-          <div class="val white" id="dUser">—</div>
-        </div>
-        <div class="dash-item">
-          <div class="lbl">Subscription</div>
-          <div class="val green" id="dPlan">—</div>
-        </div>
-        <div class="dash-item" style="grid-column:1/-1">
-          <div class="lbl">License Key</div>
-          <div class="key-row">
-            <div class="val white" id="dKey" style="font-size:12px">—</div>
-            <button class="copy-key" onclick="copyKey(this)">COPY</button>
+        <!-- LEFT -->
+        <div class="ov-left">
+          <div class="ov-greeting" id="ovGreeting">GOOD EVENING</div>
+          <div class="ov-greeting-sub" id="ovGreetingSub">Welcome back to your dashboard</div>
+
+          <!-- License card — only shown if plan is active -->
+          <div class="lic-card" id="licCard" style="display:none">
+            <div class="lic-card-tags">
+              <span class="tag tag-product">FIVEM-EXTERNAL</span>
+              <span class="tag tag-active" id="licStatusTag">ACTIVE</span>
+            </div>
+            <div class="lic-name">Void</div>
+            <div class="lic-plan" id="licPlanLabel">MONTHLY PLAN</div>
+            <div class="lic-progress-row">
+              <span id="licProgressLeft">0 days left</span>
+              <span id="licProgressPct">0%</span>
+            </div>
+            <div class="lic-bar-wrap">
+              <div class="lic-bar" id="licBar" style="width:0%"></div>
+            </div>
+            <div class="lic-days-left" id="licDaysHint">—</div>
+          </div>
+
+          <!-- Keys section -->
+          <div class="lic-keys-title" style="margin-top:24px">
+            <span>LICENSE KEYS</span>
+          </div>
+          <div class="lic-key-row">
+            <span class="lic-key-badge">FIVEM</span>
+            <div style="flex:1;min-width:0">
+              <div class="lic-key-val" id="licKeyVal">—</div>
+              <div class="lic-key-sub">Void License Key</div>
+            </div>
+            <span class="lic-key-plan-badge" id="licKeyPlanBadge">NONE</span>
+            <button class="lic-key-copy" onclick="copyLicKey(this)" title="Copy key">⎘</button>
           </div>
         </div>
-        <div class="dash-item">
-          <div class="lbl">HWID Status</div>
-          <div class="val" id="dHwid">—</div>
-        </div>
-        <div class="dash-item">
-          <div class="lbl">Expires</div>
-          <div class="val white" id="dExpiry">—</div>
-        </div>
-      </div>
 
-      <div class="action-row">
-        <button class="btn-outline btn-danger" onclick="doLogout()">Logout</button>
+        <!-- RIGHT SIDEBAR -->
+        <div class="ov-right">
+          <div class="ov-sidebar-card">
+            <div class="ov-avatar" id="ovAvatar">?</div>
+            <div class="ov-meta">
+              <div class="ov-meta-row">
+                <span class="ov-meta-label">Account</span>
+                <span class="ov-meta-val" id="ovMetaUser">—</span>
+              </div>
+              <div class="ov-meta-row">
+                <span class="ov-meta-label">Discord ID</span>
+                <span class="ov-meta-val" id="ovMetaDiscord">—</span>
+              </div>
+            </div>
+            <div class="ov-divider"></div>
+            <div class="ov-licenses-count">
+              <div class="ov-licenses-num" id="ovLicCount">0</div>
+              <div class="ov-licenses-label">Active Licenses</div>
+            </div>
+            <div class="ov-divider"></div>
+            <button class="ov-btn" onclick="switchTab('keys')">🔑 Redeem Key</button>
+            <a class="ov-btn" href="index.html#products">🛒 Buy License</a>
+            <button class="ov-btn ov-btn-danger" onclick="doLogout()">↩ Logout</button>
+          </div>
+        </div>
+
       </div>
-      <div class="error-msg" id="dashError"></div>
     </div>
 
     <!-- KEY SETTINGS -->
@@ -497,34 +592,50 @@ function renderDash(user) {
   document.getElementById('verifyGate').style.display = 'none';
   switchTab('overview');
 
-  document.getElementById('dUser').textContent = user.username;
-  const planLabel = user.plan.charAt(0).toUpperCase() + user.plan.slice(1);
-  const daysLabel = user.days_left === Infinity ? '' : ` — ${user.days_left}d left`;
-  document.getElementById('dPlan').textContent = planLabel + daysLabel;
+  // Time-based greeting
+  const hour = new Date().getHours();
+  const tod = hour < 12 ? 'GOOD MORNING' : hour < 18 ? 'GOOD AFTERNOON' : 'GOOD EVENING';
+  document.getElementById('ovGreeting').textContent = `${tod}, ${user.username.toUpperCase()}`;
+  document.getElementById('ovGreetingSub').textContent = 'Welcome back to your Void dashboard';
 
-  const keyEl = document.getElementById('dKey');
-  keyEl.textContent = user.license_key || 'No key — redeem one in Key Settings';
+  // Sidebar
+  document.getElementById('ovAvatar').textContent = user.username.charAt(0).toUpperCase();
+  document.getElementById('ovMetaUser').textContent = user.username;
+  document.getElementById('ovMetaDiscord').textContent = user.discord_id ? user.discord_id : '—';
+  document.getElementById('ovLicCount').textContent = (user.plan && user.plan !== 'none' && user.status === 'active') ? '1' : '0';
 
-  const hwidEl = document.getElementById('dHwid');
-  if (user.hwid_bound) {
-    hwidEl.textContent = `Bound (${user.hwid || '...'})`;
-    hwidEl.className = 'val green';
+  // License card
+  const licCard = document.getElementById('licCard');
+  if (user.plan && user.plan !== 'none') {
+    licCard.style.display = 'block';
+    const statusTag = document.getElementById('licStatusTag');
+    statusTag.textContent = user.status.toUpperCase();
+    statusTag.className = `tag ${user.status === 'active' ? 'tag-active' : 'tag-expired'}`;
+    document.getElementById('licPlanLabel').textContent = user.plan.toUpperCase() + ' PLAN';
+
+    if (user.plan === 'lifetime' || !user.expires_at) {
+      document.getElementById('licProgressLeft').textContent = 'Lifetime';
+      document.getElementById('licProgressPct').textContent = '∞';
+      document.getElementById('licBar').style.width = '100%';
+      document.getElementById('licDaysHint').textContent = 'Never expires';
+    } else {
+      const dl = (user.days_left === undefined || user.days_left === null) ? 0 : user.days_left;
+      const total = user.plan === 'daily' ? 1 : user.plan === 'weekly' ? 7 : 30;
+      const pct = Math.max(0, Math.min(100, Math.round((dl / total) * 100)));
+      document.getElementById('licProgressLeft').textContent = `${dl} days left`;
+      document.getElementById('licProgressPct').textContent = `${pct}%`;
+      document.getElementById('licBar').style.width = `${pct}%`;
+      document.getElementById('licDaysHint').textContent = user.expires_at
+        ? `Expires ${new Date(user.expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`
+        : '—';
+    }
   } else {
-    hwidEl.textContent = 'Not bound yet';
-    hwidEl.className = 'val white';
+    licCard.style.display = 'none';
   }
 
-  document.getElementById('dExpiry').textContent = user.expires_at
-    ? new Date(user.expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-    : user.plan === 'none' ? '—' : 'Never (Lifetime)';
-
-  const dot = document.getElementById('statusDot');
-  const txt = document.getElementById('statusText');
-  if (user.status === 'active') {
-    dot.className = 'sdot'; txt.textContent = 'ACTIVE'; txt.style.color = 'var(--green)';
-  } else {
-    dot.className = 'sdot expired'; txt.textContent = user.status.toUpperCase(); txt.style.color = 'var(--red)';
-  }
+  // Key row
+  document.getElementById('licKeyVal').textContent = user.license_key || 'No key — redeem one in Key Settings';
+  document.getElementById('licKeyPlanBadge').textContent = user.plan ? user.plan.toUpperCase() : 'NONE';
 }
 
 function populateHwidSelect() {
@@ -581,10 +692,12 @@ async function doHwidReset() {
   btn.disabled = false;
 }
 
-function copyKey(btn) {
-  navigator.clipboard.writeText(document.getElementById('dKey').textContent);
-  btn.textContent = 'COPIED!'; btn.classList.add('copied');
-  setTimeout(() => { btn.textContent = 'COPY'; btn.classList.remove('copied'); }, 2000);
+function copyLicKey(btn) {
+  const key = document.getElementById('licKeyVal').textContent;
+  if (key.startsWith('No key')) return;
+  navigator.clipboard.writeText(key);
+  btn.textContent = '✓';
+  setTimeout(() => { btn.textContent = '⎘'; }, 2000);
 }
 
 function doLogout() {
