@@ -51,6 +51,8 @@
   }
   .nav-logo-bh svg { overflow: visible; }
   @keyframes bh-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes pageIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+  #snowCanvas { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999; }
   @keyframes termSlideIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
   @keyframes cursorBlink { 0%,100% { opacity:1; } 50% { opacity:0; } }
   @keyframes scanMove { from { top:-40px; } to { top:110%; } }
@@ -888,18 +890,27 @@ function switchTab(tab) {
     if (el) el.classList.remove('active');
   });
 
+  function showBox(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = 'block';
+    el.style.animation = 'none';
+    el.offsetHeight; // reflow
+    el.style.animation = 'pageIn 0.3s cubic-bezier(.22,.68,0,1.1) both';
+  }
+
   if (tab === 'overview') {
-    document.getElementById('overviewBox').style.display = 'block';
+    showBox('overviewBox');
     document.getElementById('sb-overview').classList.add('active');
   } else if (tab === 'redeemed') {
-    document.getElementById('redeemedBox').style.display = 'block';
+    showBox('redeemedBox');
     document.getElementById('sb-redeemed').classList.add('active');
     renderRedeemedKeys();
   } else if (tab === 'products') {
-    document.getElementById('productsBox').style.display = 'block';
+    showBox('productsBox');
     document.getElementById('sb-products').classList.add('active');
   } else {
-    document.getElementById('keysBox').style.display = 'block';
+    showBox('keysBox');
     document.getElementById('sb-keys').classList.add('active');
     populateHwidSelect();
   }
@@ -1259,6 +1270,60 @@ function closeBuyModal() {
     <button onclick="closeBuyModal()" style="margin-top:18px;width:100%;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:#555;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Cancel</button>
   </div>
 </div>
+
+<!-- Snow canvas -->
+<canvas id="snowCanvas"></canvas>
+
+<script>
+// ── Snow ──────────────────────────────────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('snowCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, flakes = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function mkFlake() {
+    return {
+      x: Math.random() * W,
+      y: Math.random() * -H,
+      r: Math.random() * 2.2 + 0.6,
+      speed: Math.random() * 0.8 + 0.3,
+      drift: Math.random() * 0.4 - 0.2,
+      alpha: Math.random() * 0.35 + 0.08,
+    };
+  }
+
+  // start with 120 flakes spread across full height
+  for (let i = 0; i < 120; i++) {
+    const f = mkFlake();
+    f.y = Math.random() * H;
+    flakes.push(f);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    flakes.forEach(f => {
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${f.alpha})`;
+      ctx.fill();
+      f.y += f.speed;
+      f.x += f.drift;
+      if (f.y > H + 4) { Object.assign(f, mkFlake()); }
+      if (f.x > W + 4) f.x = -4;
+      if (f.x < -4)    f.x = W + 4;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
 
 </body>
 </html>
