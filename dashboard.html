@@ -612,21 +612,7 @@
             <button class="lic-key-copy" onclick="copyLicKey(this)" title="Copy key">⍘</button>
           </div>
 
-          <!-- Launch command — hidden until plan is active -->
-          <div id="launchCmdSection" style="display:none;margin-top:16px">
-            <div class="lic-keys-title">
-              <span>LAUNCH</span>
-              <span style="font-size:10px;color:var(--text-muted);letter-spacing:0;font-weight:400;text-transform:none">Richiede curl installato su Windows</span>
-            </div>
-            <div class="lic-key-row" style="cursor:pointer;transition:border-color 0.2s" id="launchCmdRow" onclick="copyLaunchCmd(this)">
-              <span class="lic-key-badge" style="background:rgba(74,222,128,0.1);color:var(--green);border-color:rgba(74,222,128,0.2)">CMD</span>
-              <div style="flex:1;min-width:0">
-                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="launchCmdPreview">Caricamento...</div>
-                <div class="lic-key-sub">Incolla nel CMD di Windows come Amministratore</div>
-              </div>
-              <button class="lic-key-copy" title="Copia comando" style="pointer-events:none" id="launchCopyBtn">⍘</button>
-            </div>
-          </div>
+          <div id="launchCmdSection" style="display:none"></div>
         </div>
 
         <!-- RIGHT SIDEBAR -->
