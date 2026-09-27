@@ -727,7 +727,7 @@
               <span class="prod-tag prod-tag-ext">External</span>
             </div>
             <div class="prod-card-name">FiveM External</div>
-            <a href="index.html#products" class="prod-buy-btn">→ Buy Now</a>
+            <button class="prod-buy-btn" onclick="openBuyModal()">→ Buy Now</button>
           </div>
         </div>
 
@@ -1197,6 +1197,42 @@ if (oauthCode) {
 } else {
   document.getElementById('verifyGate').style.display = 'flex';
 }
+
+
+function openBuyModal() {
+  document.getElementById('buyModal').style.display = 'flex';
+}
+function closeBuyModal() {
+  document.getElementById('buyModal').style.display = 'none';
+}
 </script>
+
+<!-- BUY MODAL -->
+<div id="buyModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);align-items:center;justify-content:center;" onclick="if(event.target===this)closeBuyModal()">
+  <div style="background:#111;border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:32px;max-width:380px;width:90%;box-shadow:0 32px 100px rgba(0,0,0,0.7);">
+    <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:#888;text-transform:uppercase;margin-bottom:6px;">FiveM External</div>
+    <div style="font-size:22px;font-weight:900;letter-spacing:-0.5px;color:#fff;margin-bottom:4px;">Choose your plan</div>
+    <div style="font-size:13px;color:#555;margin-bottom:24px;">Instant delivery to your email after purchase</div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <a href="https://payhip.com/b/HQP71" target="_blank" onclick="closeBuyModal()" style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='rgba(255,255,255,0.09)'" onmouseout="this.style.background='rgba(255,255,255,0.04)'">
+        <span style="font-size:14px;font-weight:700;color:#fff;">Weekly</span>
+        <span style="font-size:18px;font-weight:900;color:#4ade80;">€8</span>
+      </a>
+      <a href="https://payhip.com/b/cD24Y" target="_blank" onclick="closeBuyModal()" style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='rgba(255,255,255,0.09)'" onmouseout="this.style.background='rgba(255,255,255,0.04)'">
+        <span style="font-size:14px;font-weight:700;color:#fff;">Monthly</span>
+        <span style="font-size:18px;font-weight:900;color:#4ade80;">€20</span>
+      </a>
+      <a href="https://payhip.com/b/A8jN3" target="_blank" onclick="closeBuyModal()" style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:12px;border:2px solid rgba(74,222,128,0.35);background:rgba(74,222,128,0.07);text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='rgba(74,222,128,0.13)'" onmouseout="this.style.background='rgba(74,222,128,0.07)'">
+        <div>
+          <span style="font-size:14px;font-weight:700;color:#fff;">Lifetime</span>
+          <span style="font-size:10px;font-weight:700;letter-spacing:1px;color:#4ade80;margin-left:8px;background:rgba(74,222,128,0.15);padding:2px 7px;border-radius:4px;text-transform:uppercase;">Best Value</span>
+        </div>
+        <span style="font-size:18px;font-weight:900;color:#4ade80;">€50</span>
+      </a>
+    </div>
+    <button onclick="closeBuyModal()" style="margin-top:18px;width:100%;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:#555;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Cancel</button>
+  </div>
+</div>
+
 </body>
 </html>
