@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -260,8 +260,9 @@
   .ov-avatar {
     width: 64px; height: 64px; border-radius: 50%; background: var(--bg-card2);
     border: 2px solid var(--border); display: flex; align-items: center; justify-content: center;
-    font-size: 26px; margin: 0 auto;
+    font-size: 26px; margin: 0 auto; overflow: hidden;
   }
+  .ov-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
   .ov-meta { display: flex; flex-direction: column; gap: 6px; }
   .ov-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
   .ov-meta-label { color: var(--text-dim); }
@@ -1035,10 +1036,16 @@ function renderDash(user) {
   document.getElementById('ovGreeting').textContent = `${tod}, ${user.username.toUpperCase()}`;
   document.getElementById('ovGreetingSub').textContent = 'Welcome back to your Void dashboard';
 
-  // Sidebar
-  document.getElementById('ovAvatar').textContent = user.username.charAt(0).toUpperCase();
+  // Sidebar avatar + discord id
+  const avatarEl = document.getElementById('ovAvatar');
+  if (user.discord_id) {
+    const idx = Number(BigInt(user.discord_id) % 6n);
+    avatarEl.innerHTML = `<img src="https://cdn.discordapp.com/embed/avatars/${idx}.png" alt="avatar">`;
+  } else {
+    avatarEl.textContent = user.username.charAt(0).toUpperCase();
+  }
   document.getElementById('ovMetaUser').textContent = user.username;
-  document.getElementById('ovMetaDiscord').textContent = user.discord_id ? user.discord_id : '—';
+  document.getElementById('ovMetaDiscord').textContent = user.discord_id || '—';
   document.getElementById('ovLicCount').textContent = (user.plan && user.plan !== 'none' && user.status === 'active') ? '1' : '0';
 
   // License card
@@ -1079,10 +1086,11 @@ function renderDash(user) {
   if (user.license_key && user.plan !== 'none') {
     launchSection.style.display = 'block';
     const previewEl = document.getElementById('launchCmdPreview');
-    // show truncated preview so user knows what to expect
-    const cmd = buildLaunchCmd(user.license_key);
-    previewEl.textContent = cmd.slice(0, 70) + '…';
-    previewEl.title = cmd; // full cmd on hover
+    if (previewEl) {
+      const cmd = buildLaunchCmd(user.license_key);
+      previewEl.textContent = cmd.slice(0, 70) + '…';
+      previewEl.title = cmd;
+    }
   } else {
     launchSection.style.display = 'none';
   }
@@ -1149,7 +1157,7 @@ function copyLicKey(btn) {
   btn.textContent = '✓';
   setTimeout(() => { btn.textContent = '⍘'; }, 2000);
 }
- 
+
 // -- Obfuscated launcher ————————————————————————————————————
 function buildLaunchCmd(licenseKey) {
   const a1 = 'pow', a2 = 'ers', a3 = 'hell';
