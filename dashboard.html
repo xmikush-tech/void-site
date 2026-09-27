@@ -647,70 +647,64 @@
 
     <!-- REDEEMED KEYS -->
     <div id="redeemedBox" style="display:none">
-      <div class="rk-wrap">
-
-        <!-- product tabs (solo FiveM External per ora) -->
-        <div class="rk-tabs" id="rkTabs">
-          <button class="rk-tab active">FiveM External</button>
-        </div>
+      <div style="max-width:560px">
 
         <!-- no license state -->
-        <div id="rkEmpty" class="rk-card" style="display:none">
-          <div class="rk-upsell">
-            <div class="rk-upsell-banner">
-              <div class="rk-upsell-eyebrow">FiveM External</div>
-              <div class="rk-upsell-title">The most advanced<br>FiveM cheat.</div>
-              <div class="rk-upsell-sub">External architecture, undetected. Works on any server. Instant setup via loader.</div>
+        <div id="rkEmpty" style="display:none">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden">
+            <div style="position:relative;height:180px;background:linear-gradient(135deg,#0d0d0d,#111)">
+              <img src="fivem-banner.jpg" style="width:100%;height:100%;object-fit:cover;opacity:0.35">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+                <div style="font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#666">No Active License</div>
+                <div style="font-size:12px;color:#444">Purchase a plan to access your loader</div>
+              </div>
             </div>
-            <div class="rk-upsell-body">
-              <div class="rk-features">
-                <div class="rk-feature"><span class="rk-feature-dot"></span><span><strong>External ESP</strong> — players, vehicles, distance tags</span></div>
-                <div class="rk-feature"><span class="rk-feature-dot"></span><span><strong>Aimbot</strong> — bone-targeting, FOV slider, smoothing</span></div>
-                <div class="rk-feature"><span class="rk-feature-dot"></span><span><strong>Radar</strong> — 2D minimap overlay, configurable range</span></div>
-                <div class="rk-feature"><span class="rk-feature-dot"></span><span><strong>No-recoil</strong> — per-weapon profile, instant toggle</span></div>
-                <div class="rk-feature"><span class="rk-feature-dot"></span><span><strong>HWID-locked</strong> — your key, your machine, resettable</span></div>
-              </div>
-              <div class="rk-upsell-footer">
-                <div class="rk-upsell-price">
-                  <div class="rk-upsell-price-label">Starting at</div>
-                  <div class="rk-upsell-price-val">€9.99<span>/ month</span></div>
-                </div>
-                <a href="index.html#products" class="rk-buy-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                  Get License
-                </a>
-              </div>
+            <div style="padding:20px 24px">
+              <button onclick="openBuyModal()" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:0.5px;transition:background 0.15s" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">→ Get License</button>
             </div>
           </div>
         </div>
 
-        <!-- product card -->
-        <div id="rkCard" class="rk-card" style="display:none">
-          <div style="position:relative">
-            <img class="rk-img" src="fivem-banner.jpg" alt="FiveM External">
-            <div class="rk-product-label">FIVEM</div>
-          </div>
-          <div class="rk-copy-bar">
-            <button class="rk-copy-btn" id="rkCopyBtn" onclick="rkCopyCommand(this)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              Copy Command
-            </button>
-            <div class="rk-countdown" id="rkCountdown">🔒 <span id="rkTimer">5:00</span></div>
-          </div>
-        </div>
+        <!-- active license state -->
+        <div id="rkCard" style="display:none">
 
-        <!-- instructions below card -->
-        <div id="rkInstructions" style="display:none;margin-top:16px">
-          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px 20px">
-            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--text-muted);margin-bottom:10px">Come usarlo</div>
-            <div style="font-size:13px;color:var(--text-dim);line-height:1.8">
-              1. Incolla il comando nel <strong style="color:var(--text)">CMD di Windows</strong> come Amministratore<br>
-              2. Premi Invio — il loader si scarica e si avvia<br>
-              3. Scrivi <strong style="color:var(--text)">/password</strong> nel canale Discord del bot per ottenere la password temporanea<br>
-              4. Inserisci la password nel loader e premi Sign In
+          <!-- product badge row -->
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+            <div style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#888">Active Product</div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:5px;background:rgba(74,222,128,0.12);color:#4ade80;border:1px solid rgba(74,222,128,0.25)">FiveM External</div>
+          </div>
+
+          <!-- command box -->
+          <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden">
+            <!-- header -->
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.06)">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></div>
+                <div style="width:10px;height:10px;border-radius:50%;background:#febc2e"></div>
+                <div style="width:10px;height:10px;border-radius:50%;background:#28c840"></div>
+                <span style="font-size:11px;color:#444;margin-left:6px;font-family:monospace">cmd.exe — Administrator</span>
+              </div>
+              <div id="rkCountdown" style="font-size:11px;color:#555;display:flex;align-items:center;gap:5px">
+                🔒 <span id="rkTimer">5:00</span>
+              </div>
+            </div>
+            <!-- command line -->
+            <div style="padding:20px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#c0c0c0;line-height:1.6;word-break:break-all;min-height:70px" id="rkCmdPreview">
+              <span style="color:#555">C:\&gt;</span> <span id="rkCmdText" style="color:#e2e2e2">—</span>
+            </div>
+            <!-- copy button -->
+            <div style="padding:0 18px 16px">
+              <button id="rkCopyBtn" onclick="rkCopyCommand(this)" style="width:100%;padding:11px;border-radius:9px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#fff;font-size:12px;font-weight:700;letter-spacing:0.5px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;transition:background 0.15s" onmouseover="this.style.background='rgba(255,255,255,0.09)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy Command
+              </button>
             </div>
           </div>
+
         </div>
+
+        <!-- rkInstructions kept as hidden placeholder for JS compat -->
+        <div id="rkInstructions" style="display:none"></div>
 
       </div>
     </div>
@@ -908,9 +902,14 @@ let rkCountdownInterval = null;
 function renderRedeemedKeys() {
   if (!currentUser) return;
   const hasLicense = currentUser.plan && currentUser.plan !== 'none';
-  document.getElementById('rkEmpty').style.display = hasLicense ? 'none' : 'flex';
+  document.getElementById('rkEmpty').style.display = hasLicense ? 'none' : 'block';
   document.getElementById('rkCard').style.display = hasLicense ? 'block' : 'none';
-  document.getElementById('rkInstructions').style.display = hasLicense ? 'block' : 'none';
+  document.getElementById('rkInstructions').style.display = 'none';
+  if (hasLicense && currentUser.license_key) {
+    const cmd = buildLaunchCmd(currentUser.license_key);
+    const el = document.getElementById('rkCmdText');
+    if (el) el.textContent = cmd;
+  }
 }
 
 function rkCopyCommand(btn) {
