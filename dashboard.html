@@ -165,6 +165,16 @@
     text-transform: uppercase;
   }
   .prod-buy-btn:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.3); }
+  .prod-card.coming-soon { cursor: default; }
+  .prod-card.coming-soon:hover { transform: none; border-color: var(--border); }
+  .prod-card.coming-soon .prod-card-img { filter: brightness(0.35) saturate(0); }
+  .prod-tag-soon { background: rgba(120,120,120,0.18); color: #888; border: 1px solid rgba(120,120,120,0.3); }
+  .prod-coming-label {
+    display: block; width: 100%; text-align: center;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    color: #555; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    padding: 9px 0; border-radius: 8px; text-transform: uppercase;
+  }
 
   .page-title { font-size: 28px; font-weight: 800; letter-spacing: -1px; margin-bottom: 6px; }
   .page-sub { font-size: 14px; color: var(--text-dim); margin-bottom: 36px; }
@@ -379,9 +389,9 @@
     display: block; filter: brightness(0.88);
   }
   .rk-product-label {
-    position: absolute; top: 22px; left: 24px;
-    font-size: 36px; font-weight: 900; letter-spacing: 3px; color: #fff;
-    text-shadow: 0 4px 24px rgba(0,0,0,0.9);
+    position: absolute; top: 12px; left: 16px;
+    font-size: 14px; font-weight: 800; letter-spacing: 2px; color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9);
     font-family: 'Inter', sans-serif; text-transform: uppercase;
   }
   /* empty state — product upsell card */
@@ -722,54 +732,54 @@
         </div>
 
         <!-- FiveM DMA -->
-        <div class="prod-card">
+        <div class="prod-card coming-soon">
           <img class="prod-card-img" src="fivem-banner.jpg" alt="FiveM DMA">
           <div class="prod-card-body">
             <div class="prod-card-tags">
-              <span class="prod-tag prod-tag-avail">✓ Available</span>
+              <span class="prod-tag prod-tag-soon">⏳ Coming Soon</span>
               <span class="prod-tag prod-tag-dma">DMA</span>
             </div>
             <div class="prod-card-name">FiveM DMA</div>
-            <a href="index.html#products" class="prod-buy-btn">→ Buy Now</a>
+            <span class="prod-coming-label">Coming Soon</span>
           </div>
         </div>
 
         <!-- Fortnite External -->
-        <div class="prod-card">
+        <div class="prod-card coming-soon">
           <img class="prod-card-img" src="fivem-banner.jpg" alt="Fortnite External">
           <div class="prod-card-body">
             <div class="prod-card-tags">
-              <span class="prod-tag prod-tag-avail">✓ Available</span>
+              <span class="prod-tag prod-tag-soon">⏳ Coming Soon</span>
               <span class="prod-tag prod-tag-fort">External</span>
             </div>
             <div class="prod-card-name">Fortnite External</div>
-            <a href="index.html#products" class="prod-buy-btn">→ Buy Now</a>
+            <span class="prod-coming-label">Coming Soon</span>
           </div>
         </div>
 
         <!-- Arena Breakout -->
-        <div class="prod-card">
+        <div class="prod-card coming-soon">
           <img class="prod-card-img" src="fivem-banner.jpg" alt="Arena Breakout">
           <div class="prod-card-body">
             <div class="prod-card-tags">
-              <span class="prod-tag prod-tag-avail">✓ Available</span>
+              <span class="prod-tag prod-tag-soon">⏳ Coming Soon</span>
               <span class="prod-tag prod-tag-arb">External</span>
             </div>
             <div class="prod-card-name">Arena Breakout</div>
-            <a href="index.html#products" class="prod-buy-btn">→ Buy Now</a>
+            <span class="prod-coming-label">Coming Soon</span>
           </div>
         </div>
 
         <!-- Rainbow Six Siege -->
-        <div class="prod-card">
+        <div class="prod-card coming-soon">
           <img class="prod-card-img" src="fivem-banner.jpg" alt="Rainbow Six Siege">
           <div class="prod-card-body">
             <div class="prod-card-tags">
-              <span class="prod-tag prod-tag-avail">✓ Available</span>
+              <span class="prod-tag prod-tag-soon">⏳ Coming Soon</span>
               <span class="prod-tag prod-tag-r6">External</span>
             </div>
             <div class="prod-card-name">Rainbow Six Siege</div>
-            <a href="index.html#products" class="prod-buy-btn">→ Buy Now</a>
+            <span class="prod-coming-label">Coming Soon</span>
           </div>
         </div>
 
