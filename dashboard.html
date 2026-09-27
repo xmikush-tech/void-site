@@ -1292,15 +1292,15 @@ function closeBuyModal() {
     return {
       x: Math.random() * W,
       y: Math.random() * -H,
-      r: Math.random() * 2.2 + 0.6,
-      speed: Math.random() * 0.8 + 0.3,
-      drift: Math.random() * 0.4 - 0.2,
-      alpha: Math.random() * 0.35 + 0.08,
+      r: Math.random() * 3 + 1,
+      speed: Math.random() * 1.2 + 0.5,
+      drift: Math.random() * 0.6 - 0.3,
+      alpha: Math.random() * 0.55 + 0.25,
     };
   }
 
-  // start with 120 flakes spread across full height
-  for (let i = 0; i < 120; i++) {
+  // start with 160 flakes spread across full height
+  for (let i = 0; i < 160; i++) {
     const f = mkFlake();
     f.y = Math.random() * H;
     flakes.push(f);
