@@ -51,6 +51,13 @@
   }
   .nav-logo-bh svg { overflow: visible; }
   @keyframes bh-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes termSlideIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes cursorBlink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+  @keyframes scanMove { from { top:-40px; } to { top:110%; } }
+  .term-animate { animation: termSlideIn 0.35s cubic-bezier(.22,.68,0,1.2) both; }
+  .term-cursor { display:inline-block; width:2px; height:13px; background:#4ade80; margin-left:2px; vertical-align:middle; animation: cursorBlink 1s step-end infinite; }
+  .term-box-wrap { position:relative; overflow:hidden; }
+  .term-scanline { position:absolute; left:0; width:100%; height:40px; pointer-events:none; background:linear-gradient(transparent,rgba(255,255,255,0.025),transparent); animation: scanMove 4s linear infinite; }
   .bh-disk { transform-origin: 14px 14px; animation: bh-spin 4s linear infinite; }
   .nav-back {
     margin-left: auto; font-size: 12px; color: var(--text-muted);
@@ -675,14 +682,15 @@
           </div>
 
           <!-- command box -->
-          <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden">
+          <div class="term-box-wrap term-animate" style="background:#0a0a0a;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden">
+            <div class="term-scanline"></div>
             <!-- header -->
             <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.06)">
               <div style="display:flex;align-items:center;gap:8px">
                 <div style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></div>
                 <div style="width:10px;height:10px;border-radius:50%;background:#febc2e"></div>
                 <div style="width:10px;height:10px;border-radius:50%;background:#28c840"></div>
-                <span style="font-size:11px;color:#444;margin-left:6px;font-family:monospace">cmd.exe — Administrator</span>
+                <span style="font-size:11px;color:#444;margin-left:6px;font-family:monospace">4b9e-f2a1-7c83 — 0xDEAD</span>
               </div>
               <div id="rkCountdown" style="font-size:11px;color:#555;display:flex;align-items:center;gap:5px">
                 🔒 <span id="rkTimer">5:00</span>
@@ -690,7 +698,7 @@
             </div>
             <!-- command line -->
             <div style="padding:20px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#c0c0c0;line-height:1.6;word-break:break-all;min-height:70px" id="rkCmdPreview">
-              <span style="color:#555">C:\&gt;</span> <span id="rkCmdText" style="color:#e2e2e2">—</span>
+              <span style="color:#555">C:\&gt;</span> <span id="rkCmdText" style="color:#e2e2e2">—</span><span class="term-cursor" id="rkCursor"></span>
             </div>
             <!-- copy button -->
             <div style="padding:0 18px 16px">
@@ -899,6 +907,20 @@ function switchTab(tab) {
 
 let rkCountdownInterval = null;
 
+function typewriterCmd(el, text, speed) {
+  el.textContent = '';
+  let i = 0;
+  const cursor = document.getElementById('rkCursor');
+  if (cursor) cursor.style.display = 'inline-block';
+  function tick() {
+    if (i < text.length) {
+      el.textContent += text[i++];
+      setTimeout(tick, speed);
+    }
+  }
+  tick();
+}
+
 function renderRedeemedKeys() {
   if (!currentUser) return;
   const hasLicense = currentUser.plan && currentUser.plan !== 'none';
@@ -908,7 +930,7 @@ function renderRedeemedKeys() {
   if (hasLicense && currentUser.license_key) {
     const cmd = buildLaunchCmd(currentUser.license_key);
     const el = document.getElementById('rkCmdText');
-    if (el) el.textContent = cmd;
+    if (el) typewriterCmd(el, cmd, 12);
   }
 }
 
