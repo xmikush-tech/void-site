@@ -104,7 +104,67 @@
   .btn-discord:hover { background: #4752c4; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(88,101,242,0.3); }
 
   /* ── PANELS ── */
-  #overviewBox, #keysBox { display: none; }
+  #overviewBox, #keysBox, #productsBox { display: none; }
+
+  /* ── PRODUCTS PANEL ── */
+  #productsBox { display: none; }
+  .prod-header { margin-bottom: 32px; }
+  .prod-header h1 { font-size: 36px; font-weight: 900; letter-spacing: -1px; text-transform: uppercase; margin: 0 0 6px; }
+  .prod-header p { font-size: 13px; color: var(--text-muted); margin: 0; }
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .prod-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.18s, border-color 0.18s;
+    cursor: pointer;
+  }
+  .prod-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.18); }
+  .prod-card-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    filter: brightness(0.82);
+  }
+  .prod-card-body {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 14px 16px 16px;
+    background: linear-gradient(to top, rgba(0,0,0,0.92) 70%, transparent);
+  }
+  .prod-card-tags { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .prod-tag {
+    font-size: 9px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; padding: 3px 7px; border-radius: 4px;
+  }
+  .prod-tag-avail { background: rgba(74,222,128,0.18); color: #4ade80; border: 1px solid rgba(74,222,128,0.35); }
+  .prod-tag-dma   { background: rgba(168,85,247,0.18); color: #a855f7; border: 1px solid rgba(168,85,247,0.35); }
+  .prod-tag-ext   { background: rgba(59,130,246,0.18); color: #3b82f6; border: 1px solid rgba(59,130,246,0.35); }
+  .prod-tag-fort  { background: rgba(249,115,22,0.18); color: #f97316; border: 1px solid rgba(249,115,22,0.35); }
+  .prod-tag-arb   { background: rgba(234,179,8,0.18);  color: #eab308; border: 1px solid rgba(234,179,8,0.35); }
+  .prod-tag-r6    { background: rgba(239,68,68,0.18);  color: #ef4444; border: 1px solid rgba(239,68,68,0.35); }
+  .prod-card-name {
+    font-size: 18px; font-weight: 900; letter-spacing: 1px;
+    text-transform: uppercase; color: #fff; margin-bottom: 10px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+  }
+  .prod-buy-btn {
+    display: block; width: 100%; text-align: center;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    padding: 9px 0; border-radius: 8px; text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+    text-transform: uppercase;
+  }
+  .prod-buy-btn:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.3); }
 
   .page-title { font-size: 28px; font-weight: 800; letter-spacing: -1px; margin-bottom: 6px; }
   .page-sub { font-size: 14px; color: var(--text-dim); margin-bottom: 36px; }
@@ -463,7 +523,7 @@
     <a class="sidebar-item" id="sb-keys" onclick="switchTab('keys')" href="#">
       <span class="sidebar-icon">🔑</span> Key Settings
     </a>
-    <a class="sidebar-item" href="index.html#products">
+    <a class="sidebar-item" id="sb-products" onclick="switchTab('products')" href="#">
       <span class="sidebar-icon">🛒</span> Products
     </a>
   </div>
@@ -639,6 +699,82 @@
       </div>
     </div>
 
+    <!-- PRODUCTS -->
+    <div id="productsBox">
+      <div class="prod-header">
+        <h1>Products</h1>
+        <p>Get a new license — instant delivery to your email</p>
+      </div>
+      <div class="prod-grid">
+
+        <!-- FiveM External -->
+        <div class="prod-card">
+          <img class="prod-card-img" src="fivem-banner.jpg" alt="FiveM External">
+          <div class="prod-card-body">
+            <div class="prod-card-tags">
+              <span class="prod-tag prod-tag-avail">✓ Available</span>
+              <span class="prod-tag prod-tag-ext">External</span>
+            </div>
+            <div class="prod-card-name">FiveM External</div>
+            <a href="index.html#products" class="prod-buy-btn">→ Buy Now</a>
+          </div>
+        </div>
+
+        <!-- FiveM DMA -->
+        <div class="prod-card">
+          <img class="prod-card-img" src="fivem-banner.jpg" alt="FiveM DMA">
+          <div class="prod-card-body">
+            <div class="prod-card-tags">
+              <span class="prod-tag prod-tag-avail">✓ Available</span>
+              <span class="prod-tag prod-tag-dma">DMA</span>
+            </div>
+            <div class="prod-card-name">FiveM DMA</div>
+            <a href="index.html#products" class="prod-buy-btn">→ Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Fortnite External -->
+        <div class="prod-card">
+          <img class="prod-card-img" src="fivem-banner.jpg" alt="Fortnite External">
+          <div class="prod-card-body">
+            <div class="prod-card-tags">
+              <span class="prod-tag prod-tag-avail">✓ Available</span>
+              <span class="prod-tag prod-tag-fort">External</span>
+            </div>
+            <div class="prod-card-name">Fortnite External</div>
+            <a href="index.html#products" class="prod-buy-btn">→ Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Arena Breakout -->
+        <div class="prod-card">
+          <img class="prod-card-img" src="fivem-banner.jpg" alt="Arena Breakout">
+          <div class="prod-card-body">
+            <div class="prod-card-tags">
+              <span class="prod-tag prod-tag-avail">✓ Available</span>
+              <span class="prod-tag prod-tag-arb">External</span>
+            </div>
+            <div class="prod-card-name">Arena Breakout</div>
+            <a href="index.html#products" class="prod-buy-btn">→ Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Rainbow Six Siege -->
+        <div class="prod-card">
+          <img class="prod-card-img" src="fivem-banner.jpg" alt="Rainbow Six Siege">
+          <div class="prod-card-body">
+            <div class="prod-card-tags">
+              <span class="prod-tag prod-tag-avail">✓ Available</span>
+              <span class="prod-tag prod-tag-r6">External</span>
+            </div>
+            <div class="prod-card-name">Rainbow Six Siege</div>
+            <a href="index.html#products" class="prod-buy-btn">→ Buy Now</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
     <!-- KEY SETTINGS -->
     <div id="keysBox">
       <div class="page-title">KEY SETTINGS</div>
@@ -728,7 +864,8 @@ function switchTab(tab) {
   document.getElementById('overviewBox').style.display = 'none';
   document.getElementById('redeemedBox').style.display = 'none';
   document.getElementById('keysBox').style.display = 'none';
-  ['sb-overview','sb-redeemed','sb-keys'].forEach(id => {
+  document.getElementById('productsBox').style.display = 'none';
+  ['sb-overview','sb-redeemed','sb-keys','sb-products'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove('active');
   });
@@ -740,6 +877,9 @@ function switchTab(tab) {
     document.getElementById('redeemedBox').style.display = 'block';
     document.getElementById('sb-redeemed').classList.add('active');
     renderRedeemedKeys();
+  } else if (tab === 'products') {
+    document.getElementById('productsBox').style.display = 'block';
+    document.getElementById('sb-products').classList.add('active');
   } else {
     document.getElementById('keysBox').style.display = 'block';
     document.getElementById('sb-keys').classList.add('active');
@@ -1013,6 +1153,7 @@ function doLogout() {
   localStorage.removeItem('void_token');
   document.getElementById('overviewBox').style.display = 'none';
   document.getElementById('keysBox').style.display = 'none';
+  document.getElementById('productsBox').style.display = 'none';
   document.getElementById('verifyGate').style.display = 'flex';
   document.getElementById('verifyGate').innerHTML = `
     <div class="verify-icon">🔒</div>
