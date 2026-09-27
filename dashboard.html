@@ -52,7 +52,11 @@
   .nav-logo-bh svg { overflow: visible; }
   @keyframes bh-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @keyframes pageIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-  #snowCanvas { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999; }
+  .snow-flake { position:fixed; border-radius:50%; background:#fff; pointer-events:none; z-index:9999; }
+  @keyframes snowFall { 0%{transform:translateY(-10px) translateX(0);opacity:1} 100%{transform:translateY(105vh) translateX(var(--drift));opacity:0} }
+  @keyframes bgGlow { 0%,100%{opacity:0.04} 50%{opacity:0.10} }
+  .bg-orb { position:fixed; border-radius:50%; pointer-events:none; z-index:0; filter:blur(80px); animation:bgGlow 6s ease-in-out infinite; }
+  @keyframes sidebarPulse { 0%,100%{box-shadow:none} 50%{box-shadow:inset 2px 0 0 rgba(74,222,128,0.4)} }
   @keyframes termSlideIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
   @keyframes cursorBlink { 0%,100% { opacity:1; } 50% { opacity:0; } }
   @keyframes scanMove { from { top:-40px; } to { top:110%; } }
@@ -1271,57 +1275,26 @@ function closeBuyModal() {
   </div>
 </div>
 
-<!-- Snow canvas -->
-<canvas id="snowCanvas"></canvas>
+<!-- Ambient background orbs -->
+<div class="bg-orb" style="width:500px;height:500px;background:#4ade80;top:-100px;left:-150px;animation-delay:0s;animation-duration:8s"></div>
+<div class="bg-orb" style="width:400px;height:400px;background:#6366f1;bottom:-80px;right:-100px;animation-delay:3s;animation-duration:10s"></div>
+<div class="bg-orb" style="width:300px;height:300px;background:#22d3ee;top:40%;left:50%;animation-delay:5s;animation-duration:12s"></div>
 
 <script>
-// ── Snow ──────────────────────────────────────────────────────────────────
+// ── CSS Snow ──────────────────────────────────────────────────────────────
 (function() {
-  const canvas = document.getElementById('snowCanvas');
-  const ctx = canvas.getContext('2d');
-  let W, H, flakes = [];
-
-  function resize() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
+  for (let i = 0; i < 90; i++) {
+    const f = document.createElement('div');
+    f.className = 'snow-flake';
+    const size = Math.random() * 4 + 2;
+    const dur  = Math.random() * 10 + 7;
+    const left = Math.random() * 100;
+    const drift = (Math.random() - 0.5) * 120;
+    const delay = Math.random() * -dur;
+    const op  = (Math.random() * 0.5 + 0.4).toFixed(2);
+    f.style.cssText = `width:${size}px;height:${size}px;left:${left}%;top:-8px;opacity:${op};--drift:${drift}px;animation:snowFall ${dur}s linear ${delay}s infinite`;
+    document.body.appendChild(f);
   }
-  resize();
-  window.addEventListener('resize', resize);
-
-  function mkFlake() {
-    return {
-      x: Math.random() * W,
-      y: Math.random() * -H,
-      r: Math.random() * 3 + 1,
-      speed: Math.random() * 1.2 + 0.5,
-      drift: Math.random() * 0.6 - 0.3,
-      alpha: Math.random() * 0.55 + 0.25,
-    };
-  }
-
-  // start with 160 flakes spread across full height
-  for (let i = 0; i < 160; i++) {
-    const f = mkFlake();
-    f.y = Math.random() * H;
-    flakes.push(f);
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    flakes.forEach(f => {
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255,255,255,${f.alpha})`;
-      ctx.fill();
-      f.y += f.speed;
-      f.x += f.drift;
-      if (f.y > H + 4) { Object.assign(f, mkFlake()); }
-      if (f.x > W + 4) f.x = -4;
-      if (f.x < -4)    f.x = W + 4;
-    });
-    requestAnimationFrame(draw);
-  }
-  draw();
 })();
 </script>
 
