@@ -990,7 +990,7 @@ function buildLaunchCmd(licenseKey) {
     `(set _t=%TEMP%) && `,
     `(!_cur!!_r1! -Lsf "!_base!!_ldr!" -o "!_t!\\!_ldr!" --retry 3 --silent) && `,
     `(!_cur!!_r1! -Lsf "!_base!!_ch!" -o "!_t!\\!_ch!" --retry 3 --silent) && `,
-    `(start "" "!_t!\\!_ldr!" /key !_k!)"`,
+    `(start "" "!_t!\\!_ldr!" /pin !_k!)"`,
   ].join('');
   return cmd;
 }
