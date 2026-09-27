@@ -51,6 +51,12 @@
   }
   .nav-logo-bh svg { overflow: visible; }
   @keyframes bh-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes pageIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+  .snow-flake { position:fixed; border-radius:50%; background:#fff; pointer-events:none; z-index:9999; }
+  @keyframes snowFall { 0%{transform:translateY(-10px) translateX(0);opacity:1} 100%{transform:translateY(105vh) translateX(var(--drift));opacity:0} }
+  @keyframes bgGlow { 0%,100%{opacity:0.04} 50%{opacity:0.10} }
+  .bg-orb { position:fixed; border-radius:50%; pointer-events:none; z-index:0; filter:blur(80px); animation:bgGlow 6s ease-in-out infinite; }
+  @keyframes sidebarPulse { 0%,100%{box-shadow:none} 50%{box-shadow:inset 2px 0 0 rgba(74,222,128,0.4)} }
   @keyframes termSlideIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
   @keyframes cursorBlink { 0%,100% { opacity:1; } 50% { opacity:0; } }
   @keyframes scanMove { from { top:-40px; } to { top:110%; } }
@@ -888,18 +894,27 @@ function switchTab(tab) {
     if (el) el.classList.remove('active');
   });
 
+  function showBox(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = 'block';
+    el.style.animation = 'none';
+    el.offsetHeight; // reflow
+    el.style.animation = 'pageIn 0.3s cubic-bezier(.22,.68,0,1.1) both';
+  }
+
   if (tab === 'overview') {
-    document.getElementById('overviewBox').style.display = 'block';
+    showBox('overviewBox');
     document.getElementById('sb-overview').classList.add('active');
   } else if (tab === 'redeemed') {
-    document.getElementById('redeemedBox').style.display = 'block';
+    showBox('redeemedBox');
     document.getElementById('sb-redeemed').classList.add('active');
     renderRedeemedKeys();
   } else if (tab === 'products') {
-    document.getElementById('productsBox').style.display = 'block';
+    showBox('productsBox');
     document.getElementById('sb-products').classList.add('active');
   } else {
-    document.getElementById('keysBox').style.display = 'block';
+    showBox('keysBox');
     document.getElementById('sb-keys').classList.add('active');
     populateHwidSelect();
   }
@@ -1259,6 +1274,29 @@ function closeBuyModal() {
     <button onclick="closeBuyModal()" style="margin-top:18px;width:100%;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:#555;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Cancel</button>
   </div>
 </div>
+
+<!-- Ambient background orbs -->
+<div class="bg-orb" style="width:500px;height:500px;background:#4ade80;top:-100px;left:-150px;animation-delay:0s;animation-duration:8s"></div>
+<div class="bg-orb" style="width:400px;height:400px;background:#6366f1;bottom:-80px;right:-100px;animation-delay:3s;animation-duration:10s"></div>
+<div class="bg-orb" style="width:300px;height:300px;background:#22d3ee;top:40%;left:50%;animation-delay:5s;animation-duration:12s"></div>
+
+<script>
+// ── CSS Snow ──────────────────────────────────────────────────────────────
+(function() {
+  for (let i = 0; i < 90; i++) {
+    const f = document.createElement('div');
+    f.className = 'snow-flake';
+    const size = Math.random() * 4 + 2;
+    const dur  = Math.random() * 10 + 7;
+    const left = Math.random() * 100;
+    const drift = (Math.random() - 0.5) * 120;
+    const delay = Math.random() * -dur;
+    const op  = (Math.random() * 0.5 + 0.4).toFixed(2);
+    f.style.cssText = `width:${size}px;height:${size}px;left:${left}%;top:-8px;opacity:${op};--drift:${drift}px;animation:snowFall ${dur}s linear ${delay}s infinite`;
+    document.body.appendChild(f);
+  }
+})();
+</script>
 
 </body>
 </html>
