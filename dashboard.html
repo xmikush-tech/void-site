@@ -784,7 +784,7 @@
   @keyframes floatUpDown { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-5px)} }
 
   /* page section entrance */
-  .section-enter { animation: cardRise 0.45s cubic-bezier(.22,.68,0,1.1) both; }
+  .section-enter { animation: cardRise 0.45s cubic-bezier(.22,.68,0,1.1) forwards; }
   .section-enter-1 { animation-delay:0.05s; }
   .section-enter-2 { animation-delay:0.12s; }
   .section-enter-3 { animation-delay:0.19s; }
@@ -1484,19 +1484,11 @@ function switchTab(tab) {
     el.style.display = 'block';
     el.style.opacity = '1';
     el.style.transform = 'none';
-    el.style.animation = '';
-    // stagger child cards
-    const cards = el.querySelectorAll('.dash-card,.ks-card,.tut-card,.prod-card,.section-enter');
-    cards.forEach((c, i) => {
-      c.style.opacity = '0';
-      c.style.transform = 'translateY(14px)';
-      c.style.transition = `opacity 0.35s ease ${0.06 + i * 0.08}s, transform 0.35s ease ${0.06 + i * 0.08}s`;
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          c.style.opacity = '1';
-          c.style.transform = 'translateY(0)';
-        });
-      });
+    el.style.animation = 'none';
+    // ensure all child cards are visible (clear any stale animation state)
+    el.querySelectorAll('.dash-card,.ks-card,.tut-card,.prod-card,.section-enter,.hwid-card,.hwid-grid,div[class]').forEach(c => {
+      c.style.opacity = '1';
+      c.style.animation = 'none';
     });
   }
 
