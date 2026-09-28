@@ -397,7 +397,7 @@
     border: 1px solid var(--border); border-radius: 8px;
     display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
   }
-  .ks-card-title { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+  .ks-card-title { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; color: rgba(200,204,216,0.95); }
   .ks-card-sub { font-size: 12px; color: var(--text-dim); }
   .ks-body { padding: 20px 24px; }
 
@@ -409,17 +409,17 @@
     border-radius: 8px; color: var(--text); font-family: 'JetBrains Mono', monospace;
     font-size: 13px; outline: none; transition: border-color 0.2s;
   }
-  .redeem-input:focus { border-color: var(--border-bright); }
+  .redeem-input:focus { border-color: rgba(200,204,216,0.5); box-shadow: 0 0 0 2px rgba(200,204,216,0.08); }
   .redeem-input::placeholder { color: var(--text-muted); font-family: 'Inter', sans-serif; }
   .btn-redeem {
     display: flex; align-items: center; gap: 8px;
-    padding: 12px 22px; background: var(--bg-card2);
-    border: 1px solid var(--border); border-radius: 8px;
-    color: var(--text-dim); font-size: 13px; font-weight: 700;
+    padding: 12px 22px; background: rgba(200,204,216,0.07);
+    border: 1px solid rgba(200,204,216,0.3); border-radius: 8px;
+    color: rgba(200,204,216,0.9); font-size: 13px; font-weight: 700;
     cursor: pointer; transition: all 0.2s; font-family: inherit;
-    white-space: nowrap;
+    white-space: nowrap; box-shadow: 0 0 12px rgba(200,204,216,0.08);
   }
-  .btn-redeem:hover { border-color: var(--border-bright); color: var(--text); }
+  .btn-redeem:hover { border-color: rgba(200,204,216,0.7); color: #fff; background: rgba(200,204,216,0.13); box-shadow: 0 0 20px rgba(200,204,216,0.18); }
   .btn-redeem.loading { opacity: 0.5; pointer-events: none; }
 
   /* hwid grid */
@@ -1753,7 +1753,7 @@ function doLogout() {
 
 function showMsg(el, msg, color) {
   el.textContent = msg;
-  el.style.color = color === 'green' ? 'var(--green)' : 'var(--red)';
+  el.style.color = color === 'green' ? 'var(--green)' : 'rgba(200,204,216,0.9)';
   el.style.display = 'block';
   setTimeout(() => { el.style.display = 'none'; }, 4000);
 }
@@ -1852,100 +1852,6 @@ function closeTutModal() {
 </div>
 
 <!-- ESP SKELETONS (decorative — proper joint-based, bright white, fade in/out) -->
-<div id="esp-layer" style="position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden">
-
-  <!-- reusable skeleton macro — viewBox 0 0 60 100, proper body proportions -->
-
-  <!-- Skeleton 1 — top right -->
-  <svg class="esp-skeleton" style="right:16%;top:16%;width:60px;height:100px;animation-delay:0s;animation-duration:5s" viewBox="0 0 60 100">
-    <!-- health bar -->
-    <rect x="0" y="-14" width="60" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
-    <rect x="0" y="-14" width="46" height="3" rx="1.5" fill="rgba(74,222,128,0.9)"/>
-    <!-- name -->
-    <text x="30" y="-18" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.9)" font-family="monospace" letter-spacing="1">VD-01</text>
-    <!-- head -->
-    <circle cx="30" cy="8" r="7" fill="none" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <!-- neck -->
-    <line x1="30" y1="15" x2="30" y2="22" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <!-- shoulders -->
-    <line x1="10" y1="22" x2="50" y2="22" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <!-- left upper arm → elbow -->
-    <line x1="10" y1="22" x2="5" y2="40" stroke="rgba(200,204,216,0.88)" stroke-width="1.3"/>
-    <circle cx="5" cy="40" r="2" fill="rgba(200,204,216,0.8)" opacity="1"/>
-    <!-- left lower arm → wrist -->
-    <line x1="5" y1="40" x2="2" y2="56" stroke="rgba(200,204,216,0.88)" stroke-width="1.2"/>
-    <!-- right upper arm → elbow -->
-    <line x1="50" y1="22" x2="55" y2="40" stroke="rgba(200,204,216,0.88)" stroke-width="1.3"/>
-    <circle cx="55" cy="40" r="2" fill="rgba(200,204,216,0.8)" opacity="1"/>
-    <!-- right lower arm → wrist -->
-    <line x1="55" y1="40" x2="58" y2="56" stroke="rgba(200,204,216,0.88)" stroke-width="1.2"/>
-    <!-- spine -->
-    <line x1="30" y1="22" x2="30" y2="56" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <!-- hips -->
-    <line x1="18" y1="56" x2="42" y2="56" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <!-- left upper leg → knee -->
-    <line x1="18" y1="56" x2="14" y2="76" stroke="rgba(200,204,216,0.88)" stroke-width="1.3"/>
-    <circle cx="14" cy="76" r="2" fill="rgba(200,204,216,0.8)" opacity="1"/>
-    <!-- left lower leg → foot -->
-    <line x1="14" y1="76" x2="11" y2="94" stroke="rgba(200,204,216,0.88)" stroke-width="1.2"/>
-    <!-- right upper leg → knee -->
-    <line x1="42" y1="56" x2="46" y2="76" stroke="rgba(200,204,216,0.88)" stroke-width="1.3"/>
-    <circle cx="46" cy="76" r="2" fill="rgba(200,204,216,0.8)" opacity="1"/>
-    <!-- right lower leg → foot -->
-    <line x1="46" y1="76" x2="49" y2="94" stroke="rgba(200,204,216,0.88)" stroke-width="1.2"/>
-  </svg>
-
-  <!-- Skeleton 2 — left mid -->
-  <svg class="esp-skeleton" style="left:14%;top:40%;width:50px;height:84px;animation-delay:1.8s;animation-duration:5s" viewBox="0 0 60 100">
-    <rect x="0" y="-14" width="60" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
-    <rect x="0" y="-14" width="22" height="3" rx="1.5" fill="rgba(248,113,113,0.9)"/>
-    <text x="30" y="-18" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.9)" font-family="monospace" letter-spacing="1">VD-02</text>
-    <circle cx="30" cy="8" r="7" fill="none" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <line x1="30" y1="15" x2="30" y2="22" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <line x1="10" y1="22" x2="50" y2="22" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <line x1="10" y1="22" x2="5" y2="40" stroke="rgba(200,204,216,0.88)" stroke-width="1.3"/>
-    <circle cx="5" cy="40" r="2" fill="rgba(200,204,216,0.8)" opacity="1"/>
-    <line x1="5" y1="40" x2="2" y2="56" stroke="rgba(200,204,216,0.88)" stroke-width="1.2"/>
-    <line x1="50" y1="22" x2="55" y2="40" stroke="rgba(200,204,216,0.88)" stroke-width="1.3"/>
-    <circle cx="55" cy="40" r="2" fill="rgba(200,204,216,0.8)" opacity="1"/>
-    <line x1="55" y1="40" x2="58" y2="56" stroke="rgba(200,204,216,0.88)" stroke-width="1.2"/>
-    <line x1="30" y1="22" x2="30" y2="56" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <line x1="18" y1="56" x2="42" y2="56" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <line x1="18" y1="56" x2="14" y2="76" stroke="rgba(200,204,216,0.88)" stroke-width="1.3"/>
-    <circle cx="14" cy="76" r="2" fill="rgba(200,204,216,0.8)" opacity="1"/>
-    <line x1="14" y1="76" x2="11" y2="94" stroke="rgba(200,204,216,0.88)" stroke-width="1.2"/>
-    <line x1="42" y1="56" x2="46" y2="76" stroke="rgba(200,204,216,0.88)" stroke-width="1.3"/>
-    <circle cx="46" cy="76" r="2" fill="rgba(200,204,216,0.8)" opacity="1"/>
-    <line x1="46" y1="76" x2="49" y2="94" stroke="rgba(200,204,216,0.88)" stroke-width="1.2"/>
-  </svg>
-
-  <!-- Skeleton 3 — bottom right area -->
-  <svg class="esp-skeleton" style="right:26%;bottom:10%;width:44px;height:74px;animation-delay:3.4s;animation-duration:5s" viewBox="0 0 60 100">
-    <rect x="0" y="-14" width="60" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
-    <rect x="0" y="-14" width="54" height="3" rx="1.5" fill="rgba(74,222,128,0.9)"/>
-    <text x="30" y="-18" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.9)" font-family="monospace" letter-spacing="1">VD-03</text>
-    <circle cx="30" cy="8" r="7" fill="none" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <line x1="30" y1="15" x2="30" y2="22" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <line x1="10" y1="22" x2="50" y2="22" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <line x1="10" y1="22" x2="5" y2="40" stroke="rgba(200,204,216,0.88)" stroke-width="1.3"/>
-    <circle cx="5" cy="40" r="2" fill="rgba(200,204,216,0.8)" opacity="1"/>
-    <line x1="5" y1="40" x2="2" y2="56" stroke="rgba(200,204,216,0.88)" stroke-width="1.2"/>
-    <line x1="50" y1="22" x2="55" y2="40" stroke="rgba(200,204,216,0.88)" stroke-width="1.3"/>
-    <circle cx="55" cy="40" r="2" fill="rgba(200,204,216,0.8)" opacity="1"/>
-    <line x1="55" y1="40" x2="58" y2="56" stroke="rgba(200,204,216,0.88)" stroke-width="1.2"/>
-    <line x1="30" y1="22" x2="30" y2="56" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <line x1="18" y1="56" x2="42" y2="56" stroke="rgba(200,204,216,0.88)" stroke-width="1.4"/>
-    <line x1="18" y1="56" x2="14" y2="76" stroke="rgba(200,204,216,0.88)" stroke-width="1.3"/>
-    <circle cx="14" cy="76" r="2" fill="rgba(200,204,216,0.8)" opacity="1"/>
-    <line x1="14" y1="76" x2="11" y2="94" stroke="rgba(200,204,216,0.88)" stroke-width="1.2"/>
-    <line x1="42" y1="56" x2="46" y2="76" stroke="rgba(200,204,216,0.88)" stroke-width="1.3"/>
-    <circle cx="46" cy="76" r="2" fill="rgba(200,204,216,0.8)" opacity="1"/>
-    <line x1="46" y1="76" x2="49" y2="94" stroke="rgba(200,204,216,0.88)" stroke-width="1.2"/>
-  </svg>
-
-
-</div>
-
 <script>
 // ── CSS Snow ──────────────────────────────────────────────────────────────────────
 (function() {
