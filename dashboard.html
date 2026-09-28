@@ -1004,7 +1004,7 @@
 
     <!-- REDEEMED KEYS -->
     <div id="redeemedBox" style="display:none">
-      <div style="max-width:560px">
+      <div style="max-width:560px;margin-left:0">
 
         <!-- no license state -->
         <div id="rkEmpty" style="display:none">
@@ -1490,13 +1490,13 @@ function switchTab(tab) {
     el.style.display = 'block';
     el.style.animation = 'none';
     el.offsetHeight;
-    el.style.animation = 'pageIn 0.35s cubic-bezier(.22,.68,0,1.1) both';
+    el.style.animation = 'pageIn 0.35s cubic-bezier(.22,.68,0,1.1) forwards';
     // stagger child cards
     const cards = el.querySelectorAll('.dash-card,.ks-card,.tut-card,.prod-card,.section-enter');
     cards.forEach((c, i) => {
       c.style.animation = 'none';
       c.offsetHeight;
-      c.style.animation = `cardRise 0.42s cubic-bezier(.22,.68,0,1.1) ${0.06 + i * 0.08}s both`;
+      c.style.animation = `cardRise 0.42s cubic-bezier(.22,.68,0,1.1) ${0.06 + i * 0.08}s forwards`;
     });
   }
 
