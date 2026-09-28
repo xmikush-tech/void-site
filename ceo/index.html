@@ -40,33 +40,107 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 @keyframes expandIn{from{opacity:0;transform:scaleY(0.92);transform-origin:top}to{opacity:1;transform:scaleY(1)}}
 @keyframes statPop{0%{transform:scale(0.88);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
 
+/* ── AUTH ANIMATIONS ── */
+@keyframes authBg{0%,100%{opacity:0.5;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes gridMove{0%{transform:translateY(0)}100%{transform:translateY(40px)}}
+@keyframes borderRotate{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes authCardIn{0%{opacity:0;transform:translateY(28px) scale(0.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes logoGlitch{0%,92%,100%{clip-path:none;transform:none}94%{clip-path:inset(20% 0 55% 0);transform:translateX(-3px);color:#ffd84d}96%{clip-path:inset(60% 0 10% 0);transform:translateX(3px);color:#fff}98%{clip-path:none;transform:none}}
+@keyframes scanAuth{0%{top:-2px;opacity:0}8%{opacity:1}92%{opacity:0.6}100%{top:100%;opacity:0}}
+@keyframes dotFloat{0%,100%{transform:translateY(0) scale(1);opacity:0.7}50%{transform:translateY(-8px) scale(1.2);opacity:1}}
+@keyframes inputGlow{0%,100%{box-shadow:0 0 0 0 rgba(245,197,24,0)}50%{box-shadow:0 0 18px rgba(245,197,24,0.12)}}
+@keyframes btnShimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes vignAuth{0%,100%{opacity:0.7}50%{opacity:1}}
+
 /* ── AUTH ── */
 #authGate{
   display:flex;align-items:center;justify-content:center;min-height:100vh;
-  background:radial-gradient(ellipse at 50% 30%, rgba(245,197,24,0.04) 0%, transparent 60%);
+  position:relative;overflow:hidden;
 }
+/* bg grid */
+#authGate::before{
+  content:'';position:absolute;inset:-40px;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(245,197,24,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(245,197,24,0.04) 1px,transparent 1px);
+  background-size:40px 40px;
+  animation:gridMove 6s linear infinite;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 30%,transparent 100%);
+}
+/* golden radial glow */
+#authGate::after{
+  content:'';position:absolute;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,197,24,0.09) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+  animation:authBg 5s ease-in-out infinite;
+}
+/* vignette */
+.auth-vignette{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(0,0,0,0.75) 100%);
+  animation:vignAuth 7s ease-in-out infinite;
+}
+/* scan line */
+.auth-scan{
+  position:fixed;left:0;right:0;height:1px;z-index:1;pointer-events:none;
+  background:linear-gradient(to right,transparent,rgba(245,197,24,0.35) 30%,rgba(245,197,24,0.7) 50%,rgba(245,197,24,0.35) 70%,transparent);
+  filter:drop-shadow(0 0 4px rgba(245,197,24,0.5));
+  animation:scanAuth 8s cubic-bezier(.4,0,.6,1) infinite;
+}
+/* floating dots */
+.auth-dot{position:fixed;border-radius:50%;background:rgba(245,197,24,0.4);pointer-events:none;z-index:1;animation:dotFloat ease-in-out infinite;}
+
 .auth-box{
-  width:100%;max-width:360px;margin:20px;
-  background:var(--card);border:1px solid var(--border2);border-radius:20px;
-  padding:40px 36px;animation:fadeUp 0.4s ease both;
+  position:relative;z-index:2;
+  width:100%;max-width:380px;margin:20px;
+  background:rgba(10,10,14,0.92);
+  border-radius:22px;padding:44px 40px 40px;
+  backdrop-filter:blur(20px);
+  animation:authCardIn 0.55s cubic-bezier(.22,.68,0,1.1) both;
+  box-shadow:0 40px 100px rgba(0,0,0,0.7),0 0 0 1px rgba(245,197,24,0.12),inset 0 1px 0 rgba(255,255,255,0.04);
 }
-.auth-logo{font-size:26px;font-weight:900;letter-spacing:3px;margin-bottom:4px}
-.auth-logo em{font-style:normal;color:var(--accent)}
-.auth-sub{font-size:11px;color:var(--dim);margin-bottom:30px;letter-spacing:0.3px}
+/* animated border */
+.auth-box::before{
+  content:'';position:absolute;inset:-1px;border-radius:23px;z-index:-1;
+  background:linear-gradient(135deg,rgba(245,197,24,0.5),rgba(255,255,255,0.04) 40%,rgba(245,197,24,0.15) 70%,rgba(255,255,255,0.02));
+  background-size:300% 300%;
+  animation:borderRotate 5s ease infinite;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;padding:1px;
+}
+/* top accent bar */
+.auth-box::after{
+  content:'';position:absolute;top:0;left:20%;right:20%;height:2px;border-radius:0 0 2px 2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  filter:drop-shadow(0 0 8px rgba(245,197,24,0.8));
+}
+.auth-eyebrow{font-size:10px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--accent);opacity:0.7;margin-bottom:8px}
+.auth-logo{font-size:32px;font-weight:900;letter-spacing:2px;margin-bottom:6px;animation:logoGlitch 7s ease-in-out infinite}
+.auth-logo em{font-style:normal;color:var(--accent);text-shadow:0 0 20px rgba(245,197,24,0.5)}
+.auth-sub{font-size:12px;color:var(--dim);margin-bottom:32px;letter-spacing:0.3px;line-height:1.6}
+.auth-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin-bottom:28px}
+.auth-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
 .auth-input{
-  width:100%;padding:12px 14px;margin-bottom:14px;
-  background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:10px;
-  color:var(--text);font-size:13px;font-family:'Inter',sans-serif;outline:none;
-  transition:border-color 0.2s,box-shadow 0.2s;letter-spacing:1px;
+  width:100%;padding:14px 16px;margin-bottom:16px;
+  background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.08);border-radius:12px;
+  color:var(--text);font-size:14px;font-family:'JetBrains Mono',monospace;outline:none;
+  transition:border-color 0.25s,box-shadow 0.25s;letter-spacing:3px;
+  animation:inputGlow 4s ease-in-out infinite;
 }
-.auth-input:focus{border-color:rgba(245,197,24,0.4);box-shadow:0 0 0 3px rgba(245,197,24,0.07)}
+.auth-input:focus{border-color:rgba(245,197,24,0.5);box-shadow:0 0 0 3px rgba(245,197,24,0.08),0 0 20px rgba(245,197,24,0.1)}
+.auth-input::placeholder{letter-spacing:0;font-family:'Inter',sans-serif;color:rgba(255,255,255,0.15)}
 .auth-btn{
-  width:100%;padding:13px;background:var(--accent);color:#000;
-  font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;
-  border:none;border-radius:10px;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif;
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,#f5c518,#ffd84d,#f5c518);
+  background-size:200% auto;
+  color:#000;font-weight:900;font-size:13px;letter-spacing:2px;text-transform:uppercase;
+  border:none;border-radius:12px;cursor:pointer;transition:all 0.25s;font-family:'Inter',sans-serif;
+  position:relative;overflow:hidden;
+  animation:btnShimmer 3s linear infinite;
 }
-.auth-btn:hover{background:var(--accent2);box-shadow:0 8px 28px rgba(245,197,24,0.25);transform:translateY(-1px)}
-.auth-err{margin-top:12px;padding:10px 14px;background:rgba(248,113,113,0.07);border:1px solid rgba(248,113,113,0.18);border-radius:8px;font-size:11px;color:var(--red);display:none}
+.auth-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.18) 50%,transparent 60%);transform:translateX(-100%)}
+.auth-btn:hover{box-shadow:0 10px 40px rgba(245,197,24,0.4);transform:translateY(-2px)}
+.auth-btn:hover::after{animation:btnShimmer 0.5s ease-in-out}
+.auth-footer{margin-top:20px;text-align:center;font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.auth-err{margin-top:14px;padding:12px 16px;background:rgba(248,113,113,0.07);border:1px solid rgba(248,113,113,0.2);border-radius:10px;font-size:12px;color:var(--red);display:none}
 
 /* ── SHELL ── */
 #shell{display:none;min-height:100vh}
@@ -270,11 +344,24 @@ select.fi{cursor:pointer}
 
 <!-- ── AUTH ── -->
 <div id="authGate">
+  <div class="auth-vignette"></div>
+  <div class="auth-scan"></div>
+  <!-- floating ambient dots -->
+  <div class="auth-dot" style="width:5px;height:5px;left:18%;top:22%;animation-duration:4s;animation-delay:0s"></div>
+  <div class="auth-dot" style="width:3px;height:3px;left:72%;top:18%;animation-duration:5.5s;animation-delay:1s"></div>
+  <div class="auth-dot" style="width:4px;height:4px;left:85%;top:60%;animation-duration:3.8s;animation-delay:0.5s"></div>
+  <div class="auth-dot" style="width:6px;height:6px;left:10%;top:68%;animation-duration:6s;animation-delay:2s"></div>
+  <div class="auth-dot" style="width:3px;height:3px;left:55%;top:80%;animation-duration:4.5s;animation-delay:1.5s"></div>
+  <div class="auth-dot" style="width:4px;height:4px;left:35%;top:12%;animation-duration:5s;animation-delay:0.8s"></div>
   <div class="auth-box">
+    <div class="auth-eyebrow">Void System</div>
     <div class="auth-logo">C<em>EO</em></div>
-    <div class="auth-sub">Void control panel — enter password</div>
-    <input class="auth-input" type="password" id="adminPassInput" placeholder="••••••••••••" autocomplete="off">
-    <button class="auth-btn" onclick="doLogin()">Access</button>
+    <div class="auth-sub">Restricted access — authenticate to continue</div>
+    <div class="auth-divider"></div>
+    <div class="auth-label">Password</div>
+    <input class="auth-input" type="password" id="adminPassInput" placeholder="Enter password" autocomplete="off" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="auth-btn" onclick="doLogin()">&#9654; Access Panel</button>
+    <div class="auth-footer">void.xyz &nbsp;·&nbsp; CEO</div>
     <div class="auth-err" id="authErr"></div>
   </div>
 </div>
