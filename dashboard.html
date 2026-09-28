@@ -659,21 +659,21 @@
   #radar-widget {
     position:fixed; bottom:28px; right:28px; z-index:500;
     width:160px; height:160px; border-radius:50%;
-    background:radial-gradient(circle, #010e04 60%, #000a02 100%);
-    border:1px solid rgba(0,200,60,0.3);
-    box-shadow:0 0 30px rgba(0,0,0,0.8), inset 0 0 20px rgba(0,0,0,0.5), 0 0 20px rgba(0,255,80,0.12);
+    background:radial-gradient(circle, #080808 60%, #050505 100%);
+    border:1px solid rgba(200,204,216,0.25);
+    box-shadow:0 0 30px rgba(0,0,0,0.9), inset 0 0 20px rgba(0,0,0,0.6), 0 0 18px rgba(200,204,216,0.1);
     overflow:hidden;
     cursor:default;
   }
   #radar-widget::before {
     content:''; position:absolute; inset:0; border-radius:50%;
-    background: repeating-radial-gradient(circle, transparent 0, transparent 28px, rgba(0,200,60,0.1) 29px, transparent 30px);
+    background: repeating-radial-gradient(circle, transparent 0, transparent 28px, rgba(200,204,216,0.08) 29px, transparent 30px);
   }
   #radar-widget::after {
     content:''; position:absolute; top:50%; left:50%;
     width:2px; height:50%; transform-origin:top center;
-    background:linear-gradient(to bottom, rgba(0,255,80,1) 0%, rgba(0,255,80,0.5) 40%, transparent 100%);
-    filter:drop-shadow(0 0 4px rgba(0,255,80,0.8));
+    background:linear-gradient(to bottom, rgba(220,224,240,1) 0%, rgba(200,204,216,0.6) 40%, transparent 100%);
+    filter:drop-shadow(0 0 5px rgba(200,204,216,0.95)) drop-shadow(0 0 2px rgba(255,255,255,0.9));
     animation:scanSweep 2.5s linear infinite;
   }
   .radar-cross {
@@ -681,11 +681,11 @@
   }
   .radar-cross::before {
     content:''; position:absolute; top:50%; left:0; right:0; height:1px;
-    background:rgba(0,200,60,0.2); transform:translateY(-50%);
+    background:rgba(200,204,216,0.14); transform:translateY(-50%);
   }
   .radar-cross::after {
     content:''; position:absolute; left:50%; top:0; bottom:0; width:1px;
-    background:rgba(0,200,60,0.2); transform:translateX(-50%);
+    background:rgba(200,204,216,0.14); transform:translateX(-50%);
   }
   .radar-dot {
     position:absolute; width:6px; height:6px; border-radius:50%;
@@ -940,7 +940,7 @@
             <div style="position:absolute;top:14px;right:14px;z-index:2;display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#4ade80;background:rgba(0,0,0,0.5);border:1px solid rgba(74,222,128,0.3);padding:4px 10px;border-radius:6px;backdrop-filter:blur(4px)">
               <span style="width:6px;height:6px;border-radius:50%;background:#4ade80;animation:rkPulse 1.8s ease-in-out infinite;display:inline-block"></span>ONLINE
             </div>
-            <img src="fivem-banner-portrait.jpg" style="width:100%;aspect-ratio:2/3;object-fit:cover;display:block;filter:brightness(0.75)">
+            <img src="fivem-banner-portrait.jpg" style="width:100%;height:220px;object-fit:cover;object-position:center top;display:block;filter:brightness(0.25) contrast(1.1)">
             <div style="position:absolute;bottom:0;left:0;right:0;padding:80px 20px 20px;background:linear-gradient(to top,rgba(0,0,0,0.97) 55%,transparent)">
               <!-- hidden text field for JS compat -->
               <span id="rkCmdText" style="display:none"></span>
@@ -1678,54 +1678,102 @@ function closeTutModal() {
   <div class="radar-label" data-i18n="radarLabel">RADAR</div>
 </div>
 
-<!-- ESP SKELETONS (decorative — bright white, stationary, fade in/out only) -->
+<!-- ESP SKELETONS (decorative — proper joint-based, bright white, fade in/out) -->
 <div id="esp-layer" style="position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden">
 
-  <!-- Skeleton 1 — top right area -->
-  <svg class="esp-skeleton" style="right:18%;top:22%;width:30px;height:60px;animation-delay:0s;animation-duration:7s" viewBox="0 0 30 60">
-    <circle cx="15" cy="6" r="5" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.2"/>
-    <line x1="15" y1="11" x2="15" y2="32" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-    <line x1="15" y1="16" x2="5" y2="26" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
-    <line x1="15" y1="16" x2="25" y2="26" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
-    <line x1="15" y1="32" x2="8" y2="48" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-    <line x1="15" y1="32" x2="22" y2="48" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-    <line x1="8" y1="48" x2="4" y2="54" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
-    <line x1="22" y1="48" x2="26" y2="54" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
-    <text x="15" y="-4" text-anchor="middle" font-size="5" fill="rgba(255,255,255,0.8)" font-family="monospace">VD-01</text>
-    <rect x="3" y="-10" width="24" height="2" rx="1" fill="rgba(255,255,255,0.15)"/>
-    <rect x="3" y="-10" width="18" height="2" rx="1" fill="rgba(74,222,128,0.8)"/>
+  <!-- reusable skeleton macro — viewBox 0 0 60 100, proper body proportions -->
+
+  <!-- Skeleton 1 — top right -->
+  <svg class="esp-skeleton" style="right:18%;top:18%;width:40px;height:70px;animation-delay:0s;animation-duration:8s" viewBox="0 0 60 100">
+    <!-- health bar -->
+    <rect x="0" y="-14" width="60" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
+    <rect x="0" y="-14" width="46" height="3" rx="1.5" fill="rgba(74,222,128,0.9)"/>
+    <!-- name -->
+    <text x="30" y="-18" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.9)" font-family="monospace" letter-spacing="1">VD-01</text>
+    <!-- head -->
+    <circle cx="30" cy="8" r="7" fill="none" stroke="#fff" stroke-width="1.4"/>
+    <!-- neck -->
+    <line x1="30" y1="15" x2="30" y2="22" stroke="#fff" stroke-width="1.4"/>
+    <!-- shoulders -->
+    <line x1="10" y1="22" x2="50" y2="22" stroke="#fff" stroke-width="1.4"/>
+    <!-- left upper arm → elbow -->
+    <line x1="10" y1="22" x2="5" y2="40" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="5" cy="40" r="2" fill="#fff" opacity="0.7"/>
+    <!-- left lower arm → wrist -->
+    <line x1="5" y1="40" x2="2" y2="56" stroke="#fff" stroke-width="1.2"/>
+    <!-- right upper arm → elbow -->
+    <line x1="50" y1="22" x2="55" y2="40" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="55" cy="40" r="2" fill="#fff" opacity="0.7"/>
+    <!-- right lower arm → wrist -->
+    <line x1="55" y1="40" x2="58" y2="56" stroke="#fff" stroke-width="1.2"/>
+    <!-- spine -->
+    <line x1="30" y1="22" x2="30" y2="56" stroke="#fff" stroke-width="1.4"/>
+    <!-- hips -->
+    <line x1="18" y1="56" x2="42" y2="56" stroke="#fff" stroke-width="1.4"/>
+    <!-- left upper leg → knee -->
+    <line x1="18" y1="56" x2="14" y2="76" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="14" cy="76" r="2" fill="#fff" opacity="0.7"/>
+    <!-- left lower leg → foot -->
+    <line x1="14" y1="76" x2="11" y2="94" stroke="#fff" stroke-width="1.2"/>
+    <!-- right upper leg → knee -->
+    <line x1="42" y1="56" x2="46" y2="76" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="46" cy="76" r="2" fill="#fff" opacity="0.7"/>
+    <!-- right lower leg → foot -->
+    <line x1="46" y1="76" x2="49" y2="94" stroke="#fff" stroke-width="1.2"/>
   </svg>
 
-  <!-- Skeleton 2 — left mid area -->
-  <svg class="esp-skeleton" style="left:16%;top:45%;width:24px;height:50px;animation-delay:2.3s;animation-duration:7s" viewBox="0 0 30 60">
-    <circle cx="15" cy="6" r="5" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.2"/>
-    <line x1="15" y1="11" x2="15" y2="32" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-    <line x1="15" y1="16" x2="5" y2="24" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
-    <line x1="15" y1="16" x2="25" y2="24" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
-    <line x1="15" y1="32" x2="9" y2="46" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-    <line x1="15" y1="32" x2="21" y2="46" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-    <text x="15" y="-4" text-anchor="middle" font-size="5" fill="rgba(255,255,255,0.8)" font-family="monospace">VD-02</text>
-    <rect x="3" y="-10" width="24" height="2" rx="1" fill="rgba(255,255,255,0.15)"/>
-    <rect x="3" y="-10" width="8" height="2" rx="1" fill="rgba(248,113,113,0.9)"/>
+  <!-- Skeleton 2 — left mid -->
+  <svg class="esp-skeleton" style="left:15%;top:42%;width:32px;height:56px;animation-delay:2.8s;animation-duration:8s" viewBox="0 0 60 100">
+    <rect x="0" y="-14" width="60" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
+    <rect x="0" y="-14" width="22" height="3" rx="1.5" fill="rgba(248,113,113,0.9)"/>
+    <text x="30" y="-18" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.9)" font-family="monospace" letter-spacing="1">VD-02</text>
+    <circle cx="30" cy="8" r="7" fill="none" stroke="#fff" stroke-width="1.4"/>
+    <line x1="30" y1="15" x2="30" y2="22" stroke="#fff" stroke-width="1.4"/>
+    <line x1="10" y1="22" x2="50" y2="22" stroke="#fff" stroke-width="1.4"/>
+    <line x1="10" y1="22" x2="5" y2="40" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="5" cy="40" r="2" fill="#fff" opacity="0.7"/>
+    <line x1="5" y1="40" x2="2" y2="56" stroke="#fff" stroke-width="1.2"/>
+    <line x1="50" y1="22" x2="55" y2="40" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="55" cy="40" r="2" fill="#fff" opacity="0.7"/>
+    <line x1="55" y1="40" x2="58" y2="56" stroke="#fff" stroke-width="1.2"/>
+    <line x1="30" y1="22" x2="30" y2="56" stroke="#fff" stroke-width="1.4"/>
+    <line x1="18" y1="56" x2="42" y2="56" stroke="#fff" stroke-width="1.4"/>
+    <line x1="18" y1="56" x2="14" y2="76" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="14" cy="76" r="2" fill="#fff" opacity="0.7"/>
+    <line x1="14" y1="76" x2="11" y2="94" stroke="#fff" stroke-width="1.2"/>
+    <line x1="42" y1="56" x2="46" y2="76" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="46" cy="76" r="2" fill="#fff" opacity="0.7"/>
+    <line x1="46" y1="76" x2="49" y2="94" stroke="#fff" stroke-width="1.2"/>
   </svg>
 
-  <!-- Skeleton 3 — bottom center right -->
-  <svg class="esp-skeleton" style="right:30%;bottom:15%;width:22px;height:44px;animation-delay:4.5s;animation-duration:7s" viewBox="0 0 30 60">
-    <circle cx="15" cy="6" r="5" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.2"/>
-    <line x1="15" y1="11" x2="15" y2="32" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-    <line x1="15" y1="16" x2="5" y2="28" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
-    <line x1="15" y1="16" x2="25" y2="28" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
-    <line x1="15" y1="32" x2="8" y2="47" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-    <line x1="15" y1="32" x2="22" y2="47" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-    <text x="15" y="-4" text-anchor="middle" font-size="5" fill="rgba(255,255,255,0.8)" font-family="monospace">VD-03</text>
-    <rect x="3" y="-10" width="24" height="2" rx="1" fill="rgba(255,255,255,0.15)"/>
-    <rect x="3" y="-10" width="22" height="2" rx="1" fill="rgba(74,222,128,0.8)"/>
+  <!-- Skeleton 3 — bottom right area -->
+  <svg class="esp-skeleton" style="right:28%;bottom:12%;width:28px;height:50px;animation-delay:5.2s;animation-duration:8s" viewBox="0 0 60 100">
+    <rect x="0" y="-14" width="60" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
+    <rect x="0" y="-14" width="54" height="3" rx="1.5" fill="rgba(74,222,128,0.9)"/>
+    <text x="30" y="-18" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.9)" font-family="monospace" letter-spacing="1">VD-03</text>
+    <circle cx="30" cy="8" r="7" fill="none" stroke="#fff" stroke-width="1.4"/>
+    <line x1="30" y1="15" x2="30" y2="22" stroke="#fff" stroke-width="1.4"/>
+    <line x1="10" y1="22" x2="50" y2="22" stroke="#fff" stroke-width="1.4"/>
+    <line x1="10" y1="22" x2="5" y2="40" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="5" cy="40" r="2" fill="#fff" opacity="0.7"/>
+    <line x1="5" y1="40" x2="2" y2="56" stroke="#fff" stroke-width="1.2"/>
+    <line x1="50" y1="22" x2="55" y2="40" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="55" cy="40" r="2" fill="#fff" opacity="0.7"/>
+    <line x1="55" y1="40" x2="58" y2="56" stroke="#fff" stroke-width="1.2"/>
+    <line x1="30" y1="22" x2="30" y2="56" stroke="#fff" stroke-width="1.4"/>
+    <line x1="18" y1="56" x2="42" y2="56" stroke="#fff" stroke-width="1.4"/>
+    <line x1="18" y1="56" x2="14" y2="76" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="14" cy="76" r="2" fill="#fff" opacity="0.7"/>
+    <line x1="14" y1="76" x2="11" y2="94" stroke="#fff" stroke-width="1.2"/>
+    <line x1="42" y1="56" x2="46" y2="76" stroke="#fff" stroke-width="1.3"/>
+    <circle cx="46" cy="76" r="2" fill="#fff" opacity="0.7"/>
+    <line x1="46" y1="76" x2="49" y2="94" stroke="#fff" stroke-width="1.2"/>
   </svg>
 
   <!-- ESP boxes around skeletons -->
-  <div class="esp-box" style="right:calc(18% - 20px);top:calc(22% - 14px);width:70px;height:80px;animation-delay:0s;animation-duration:7s"></div>
-  <div class="esp-box" style="left:calc(16% - 16px);top:calc(45% - 14px);width:56px;height:68px;animation-delay:2.3s;animation-duration:7s"></div>
-  <div class="esp-box" style="right:calc(30% - 16px);bottom:calc(15% - 8px);width:54px;height:62px;animation-delay:4.5s;animation-duration:7s"></div>
+  <div class="esp-box" style="right:calc(18% - 24px);top:calc(18% - 18px);width:88px;height:106px;animation-delay:0s;animation-duration:8s"></div>
+  <div class="esp-box" style="left:calc(15% - 18px);top:calc(42% - 16px);width:68px;height:88px;animation-delay:2.8s;animation-duration:8s"></div>
+  <div class="esp-box" style="right:calc(28% - 20px);bottom:calc(12% - 12px);width:68px;height:86px;animation-delay:5.2s;animation-duration:8s"></div>
 
 </div>
 
