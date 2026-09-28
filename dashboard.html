@@ -343,11 +343,9 @@
   .ov-meta { display: flex; flex-direction: column; gap: 6px; }
   .ov-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
   .ov-meta-label { color: var(--text-dim); }
-  .ov-meta-val { color: var(--text); font-weight: 600; font-size: 12px; text-align: right; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: default; transition: color 0.2s, text-shadow 0.2s; }
-  .ov-meta-val:hover { color: #fff; text-shadow: 0 0 8px rgba(200,204,216,0.9), 0 0 20px rgba(200,204,216,0.4); }
-  @keyframes nameGlitch { 0%,100%{clip-path:inset(0 0 100% 0)} 10%{clip-path:inset(30% 0 50% 0);transform:translateX(-2px)} 20%{clip-path:inset(60% 0 20% 0);transform:translateX(2px)} 30%{clip-path:inset(10% 0 80% 0)} 40%{clip-path:none;transform:none} }
+  .ov-meta-val { color: var(--text); font-weight: 600; font-size: 12px; text-align: right; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.2s, text-shadow 0.2s; }
   #ovMetaUser { cursor: pointer; }
-  #ovMetaUser:hover { color: #fff; text-shadow: 0 0 10px rgba(200,204,216,1), 0 0 25px rgba(200,204,216,0.5), 0 0 40px rgba(200,204,216,0.2); letter-spacing: 0.3px; }
+  #ovMetaUser:hover { color: #fff; text-shadow: 0 0 10px rgba(200,204,216,1), 0 0 25px rgba(200,204,216,0.5), 0 0 40px rgba(200,204,216,0.2); }
   .ov-meta-val.discord-id { font-size: 10px; max-width: 175px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0; }
   .ov-licenses-count { text-align: center; }
   .ov-licenses-num { font-size: 36px; font-weight: 900; line-height: 1; }
@@ -1489,13 +1487,19 @@ function switchTab(tab) {
     el.style.opacity = '1';
     el.style.transform = 'none';
     el.style.animation = 'none';
-    // stagger child cards — reset then animate with forwards (no both = no opacity:0 trap)
-    const cards = el.querySelectorAll('.dash-card,.ks-card,.tut-card,.prod-card,.section-enter,.hwid-card');
-    cards.forEach((c, i) => {
+    // ensure all child cards are visible, then stagger animate
+    el.querySelectorAll('.dash-card,.ks-card,.tut-card,.prod-card,.section-enter,.hwid-card,.hwid-grid,div[class]').forEach(c => {
       c.style.opacity = '1';
       c.style.animation = 'none';
-      void c.offsetWidth;
-      c.style.animation = `cardRise 0.38s cubic-bezier(.22,.68,0,1.12) ${0.04 + i * 0.07}s forwards`;
+    });
+    let i = 0;
+    el.querySelectorAll('.dash-card,.ks-card,.tut-card,.prod-card,.hwid-card').forEach(c => {
+      const delay = 0.04 + i * 0.07;
+      c.style.opacity = '0';
+      c.style.transform = 'translateY(16px)';
+      c.style.transition = `opacity 0.32s ease ${delay}s, transform 0.32s ease ${delay}s`;
+      setTimeout(() => { c.style.opacity = '1'; c.style.transform = 'translateY(0)'; }, 10);
+      i++;
     });
   }
 
