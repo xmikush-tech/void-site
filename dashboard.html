@@ -1466,7 +1466,7 @@
           <div class="hwid-card-title">Reset HWID</div>
           <div class="hwid-card-sub">Unlink your current device from your license</div>
 
-          <select class="hwid-select" id="hwidKeySelect">
+          <select class="hwid-select" id="hwidKeySelect" style="display:none">
             <option value="">Select a key...</option>
           </select>
 
@@ -1855,7 +1855,9 @@ function populateHwidSelect() {
   if (!currentUser) return;
   const sel = document.getElementById('hwidKeySelect');
   sel.innerHTML = '<option value="">Select a key...</option>';
-  if (currentUser.license_key) {
+  const hasLicense = !!(currentUser.license_key && currentUser.plan && currentUser.plan !== 'none');
+  sel.style.display = hasLicense ? '' : 'none';
+  if (hasLicense) {
     const opt = document.createElement('option');
     opt.value = currentUser.license_key;
     opt.textContent = currentUser.license_key;
