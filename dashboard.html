@@ -630,12 +630,12 @@
   }
   .lang-btn:hover { border-color:rgba(255,255,255,0.2); color:var(--text); background:rgba(255,255,255,0.07); }
   .lang-dropdown {
-    position:absolute; top:calc(100% + 8px); right:0; z-index:999;
+    position:fixed; top:68px; right:28px; z-index:9999;
     background:#111; border:1px solid rgba(255,255,255,0.1); border-radius:10px;
     overflow:hidden; min-width:160px; box-shadow:0 16px 48px rgba(0,0,0,0.7);
     display:none;
   }
-  .lang-dropdown.open { display:block; animation:pageIn 0.18s ease both; }
+  .lang-dropdown.open { display:block; animation:pageIn 0.18s ease forwards; }
   .lang-option {
     display:flex; align-items:center; gap:10px;
     padding:10px 16px; font-size:13px; color:var(--text-dim);
@@ -1052,6 +1052,7 @@
           </div>
 
           <!-- Keys section -->
+          <div id="licKeysSection" style="display:none">
           <div class="lic-keys-title" style="margin-top:24px">
             <span>LICENSE KEYS</span>
           </div>
@@ -1063,6 +1064,7 @@
             </div>
             <span class="lic-key-plan-badge" id="licKeyPlanBadge">NONE</span>
             <button class="lic-key-copy" onclick="copyLicKey(this)" title="Copy key">⍘</button>
+          </div>
           </div>
 
           <div id="launchCmdSection" style="display:none"></div>
@@ -1561,6 +1563,9 @@ document.addEventListener('click', () => { const d = document.getElementById('la
 })();
 
 function switchTab(tab) {
+  // Gate restricted tabs for users without an active license
+  const hasKey = !!(currentUser && currentUser.license_key && currentUser.plan && currentUser.plan !== 'none');
+  if (!hasKey && (tab === 'tutorials' || tab === 'webpanel')) tab = 'overview';
   document.getElementById('verifyGate').style.display = 'none';
   document.getElementById('overviewBox').style.display = 'none';
   document.getElementById('redeemedBox').style.display = 'none';
@@ -1818,9 +1823,19 @@ function renderDash(user) {
     licCard.style.display = 'none';
   }
 
-  // Key row
-  document.getElementById('licKeyVal').textContent = user.license_key || 'No key — redeem one in Key Settings';
-  document.getElementById('licKeyPlanBadge').textContent = user.plan ? user.plan.toUpperCase() : 'NONE';
+  // Key row — only show when user has an actual license key
+  const hasKey = !!(user.license_key && user.plan && user.plan !== 'none');
+  document.getElementById('licKeysSection').style.display = hasKey ? 'block' : 'none';
+  if (hasKey) {
+    document.getElementById('licKeyVal').textContent = user.license_key;
+    document.getElementById('licKeyPlanBadge').textContent = user.plan.toUpperCase();
+  }
+
+  // Tutorials & Web Panel — gated behind active license
+  const sbTut = document.getElementById('sb-tutorials');
+  const sbWp  = document.getElementById('sb-webpanel');
+  if (sbTut) sbTut.style.display = hasKey ? '' : 'none';
+  if (sbWp)  sbWp.style.display  = hasKey ? '' : 'none';
 
   // Launch command — only show when there's an active license key
   const launchSection = document.getElementById('launchCmdSection');
