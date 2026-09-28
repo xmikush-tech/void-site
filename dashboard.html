@@ -1937,6 +1937,141 @@ function closeTutModal() {
   <div class="radar-label" data-i18n="radarLabel">RADAR</div>
 </div>
 
+<!-- ANIMATIONS PACK -->
+<script>
+// ── Cursor Trail (square particles) ─────────────────────────────────────────────
+(function() {
+  const style = document.createElement('style');
+  style.textContent = `
+    .cur-particle {
+      position:fixed; pointer-events:none; z-index:9998;
+      border-radius:1px;
+      animation: curParticleFade 0.6s ease-out forwards;
+    }
+    @keyframes curParticleFade {
+      0%   { opacity:0.9; transform:scale(1) rotate(0deg); }
+      100% { opacity:0;   transform:scale(0) rotate(90deg) translateY(-12px); }
+    }
+    /* Glitch animation on nav logo */
+    @keyframes glitchClip1 {
+      0%,100%{clip-path:inset(0 0 100% 0);transform:none}
+      10%{clip-path:inset(20% 0 55% 0);transform:translateX(-4px)}
+      20%{clip-path:inset(60% 0 10% 0);transform:translateX(3px)}
+      30%{clip-path:inset(0 0 100% 0);transform:none}
+    }
+    @keyframes glitchClip2 {
+      0%,100%{clip-path:inset(0 0 100% 0);transform:none;opacity:0}
+      10%{clip-path:inset(45% 0 30% 0);transform:translateX(4px);opacity:0.7}
+      20%{clip-path:inset(10% 0 75% 0);transform:translateX(-3px);opacity:0.5}
+      30%{clip-path:inset(0 0 100% 0);transform:none;opacity:0}
+    }
+    .nav-logo { position:relative; }
+    .nav-logo-glitch1, .nav-logo-glitch2 {
+      position:absolute; inset:0; pointer-events:none;
+      font-family:inherit; font-weight:inherit; font-size:inherit;
+      letter-spacing:inherit; text-transform:inherit; color:var(--text);
+      display:flex; align-items:center;
+    }
+    .nav-logo-glitch1 { color:rgba(200,204,216,0.8); animation:glitchClip1 8s ease-in-out infinite; }
+    .nav-logo-glitch2 { color:rgba(100,120,200,0.6);  animation:glitchClip2 8s ease-in-out infinite 0.04s; }
+    /* Subtle animated grid */
+    #bg-grid {
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image:
+        linear-gradient(rgba(200,204,216,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,204,216,0.025) 1px, transparent 1px);
+      background-size:44px 44px;
+      animation:gridDrift 20s linear infinite;
+      mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+    @keyframes gridDrift {
+      0%   { background-position:0 0, 0 0; }
+      100% { background-position:44px 44px, 44px 44px; }
+    }
+    /* Sidebar item stagger on load */
+    @keyframes sbItemIn { from{opacity:0;transform:translateX(-14px)} to{opacity:1;transform:translateX(0)} }
+    .sidebar-item { opacity:0; animation:sbItemIn 0.35s cubic-bezier(.22,.68,0,1.1) forwards; }
+    .sidebar-item:nth-child(1){animation-delay:0.08s}
+    .sidebar-item:nth-child(2){animation-delay:0.14s}
+    .sidebar-item:nth-child(3){animation-delay:0.20s}
+    .sidebar-item:nth-child(4){animation-delay:0.26s}
+    .sidebar-item:nth-child(5){animation-delay:0.32s}
+    .sidebar-item:nth-child(6){animation-delay:0.38s}
+    .sidebar-item:nth-child(7){animation-delay:0.44s}
+    /* Key row shimmer pulse */
+    @keyframes keyRowPulse { 0%,100%{background:var(--bg-card)} 50%{background:rgba(200,204,216,0.025)} }
+    .lic-key-row { animation:keyRowPulse 4s ease-in-out infinite; }
+    /* Nav entrance */
+    @keyframes navSlideDown { from{transform:translateY(-100%);opacity:0} to{transform:translateY(0);opacity:1} }
+    .nav { animation:navSlideDown 0.5s cubic-bezier(.22,.68,0,1.1) both; }
+    /* Radar entrance */
+    @keyframes radarEntrance { from{opacity:0;transform:scale(0.7) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+    #radar-widget { animation:radarEntrance 0.6s cubic-bezier(.22,.68,0,1.15) 0.3s both; }
+    /* Typing cursor on greeting */
+    @keyframes typeCursor { 0%,100%{opacity:1} 50%{opacity:0} }
+    .type-cursor { display:inline-block; width:2px; height:1em; background:var(--silver-dim); margin-left:2px; vertical-align:text-bottom; animation:typeCursor 1s step-end infinite; }
+    /* Vg card pulsing border highlight */
+    @keyframes vgBorderSpin {
+      0%   { background:linear-gradient(0deg,   rgba(88,101,242,0.5),rgba(74,222,128,0.3),rgba(255,255,255,0.05)); }
+      33%  { background:linear-gradient(120deg, rgba(88,101,242,0.5),rgba(74,222,128,0.3),rgba(255,255,255,0.05)); }
+      66%  { background:linear-gradient(240deg, rgba(88,101,242,0.5),rgba(74,222,128,0.3),rgba(255,255,255,0.05)); }
+      100% { background:linear-gradient(360deg, rgba(88,101,242,0.5),rgba(74,222,128,0.3),rgba(255,255,255,0.05)); }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Inject bg grid
+  const grid = document.createElement('div');
+  grid.id = 'bg-grid';
+  document.body.insertBefore(grid, document.body.firstChild);
+
+  // Inject glitch clones on nav logo
+  const logo = document.querySelector('.nav-logo');
+  if (logo) {
+    const txt = logo.innerHTML;
+    ['nav-logo-glitch1','nav-logo-glitch2'].forEach(cls => {
+      const el = document.createElement('span');
+      el.className = cls;
+      el.setAttribute('aria-hidden','true');
+      el.innerHTML = txt;
+      logo.appendChild(el);
+    });
+  }
+
+  // Cursor trail
+  let lastX=0,lastY=0,ticking=false;
+  const COLORS = ['rgba(200,204,216,0.7)','rgba(140,150,190,0.6)','rgba(180,185,210,0.5)'];
+  document.addEventListener('mousemove', e => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      const dist = Math.sqrt(dx*dx+dy*dy);
+      if (dist > 8) {
+        const p = document.createElement('div');
+        p.className = 'cur-particle';
+        const size = Math.random()*5+3;
+        p.style.cssText = `left:${e.clientX-size/2}px;top:${e.clientY-size/2}px;width:${size}px;height:${size}px;background:${COLORS[Math.floor(Math.random()*COLORS.length)]}`;
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(), 620);
+        lastX=e.clientX; lastY=e.clientY;
+      }
+      ticking = false;
+    });
+  });
+
+  // Typing effect on greeting subtitle
+  const sub = document.getElementById('ovGreetingSub');
+  if (sub) {
+    const origText = sub.getAttribute('data-i18n-fallback') || sub.textContent.trim();
+    sub.setAttribute('data-i18n-fallback', origText);
+    const cursor = document.createElement('span');
+    cursor.className = 'type-cursor';
+    sub.appendChild(cursor);
+  }
+})();
+</script>
+
 <!-- ESP SKELETONS (decorative — proper joint-based, bright white, fade in/out) -->
 <script>
 // ── CSS Snow ──────────────────────────────────────────────────────────────────────
