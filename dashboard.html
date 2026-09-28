@@ -798,7 +798,7 @@
   .page-title-line {
     display:block; height:2px; border-radius:1px; margin-top:6px;
     background:linear-gradient(90deg, var(--silver), rgba(200,204,216,0.2), transparent);
-    animation: lineGrow 0.7s cubic-bezier(.22,.68,0,1.1) 0.15s both;
+    animation: lineGrow 0.7s cubic-bezier(.22,.68,0,1.1) 0.15s forwards;
   }
 
   /* card hover lift */
@@ -823,12 +823,12 @@
   /* animated icon in sidebar active */
   .sidebar-item.active .sidebar-icon { animation: floatUpDown 2.5s ease-in-out infinite; }
 
-  /* page title entrance */
-  .page-title { animation: headerReveal 0.4s cubic-bezier(.22,.68,0,1.1) both; }
-  .page-sub { animation: headerReveal 0.4s cubic-bezier(.22,.68,0,1.1) 0.08s both; }
+  /* page title entrance — forwards only, no pre-animation opacity:0 trap */
+  .page-title { animation: headerReveal 0.4s cubic-bezier(.22,.68,0,1.1) forwards; }
+  .page-sub { animation: headerReveal 0.4s cubic-bezier(.22,.68,0,1.1) 0.08s forwards; }
 
   /* stat number pop */
-  .dash-val { animation: statCount 0.5s cubic-bezier(.22,.68,0,1.15) 0.2s both; }
+  .dash-val { animation: statCount 0.5s cubic-bezier(.22,.68,0,1.15) 0.2s forwards; }
 
   /* continuous border breathing on active cards */
   .dash-card { animation: borderPulse 4s ease-in-out infinite; }
@@ -1489,7 +1489,14 @@ function switchTab(tab) {
     el.style.opacity = '1';
     el.style.transform = 'none';
     el.style.animation = 'none';
-    // stagger child cards — reset then animate with forwards (no both = no opacity:0 trap)
+    // reset ALL animated children so they're visible and re-trigger properly
+    el.querySelectorAll('.page-title,.page-sub,.dash-val,.page-title-line').forEach(c => {
+      c.style.opacity = '1';
+      c.style.animation = 'none';
+      void c.offsetWidth;
+      c.style.animation = '';
+    });
+    // stagger card entrance
     const cards = el.querySelectorAll('.dash-card,.ks-card,.tut-card,.prod-card,.section-enter,.hwid-card');
     cards.forEach((c, i) => {
       c.style.opacity = '1';
