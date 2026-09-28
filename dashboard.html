@@ -728,6 +728,52 @@
   .silver-term-glow { box-shadow:0 0 40px rgba(200,204,216,0.04),0 20px 60px rgba(0,0,0,0.6) !important; }
 
   /* ── SECTION ANIMATIONS ── */
+
+  /* ── Original ambient page animations ── */
+  @keyframes driftLeft  { 0%,100%{transform:translateX(0) translateY(0)} 50%{transform:translateX(-18px) translateY(-8px)} }
+  @keyframes driftRight { 0%,100%{transform:translateX(0) translateY(0)} 50%{transform:translateX(14px) translateY(10px)} }
+  @keyframes glowPulse  { 0%,100%{opacity:0.18;transform:scale(1)} 50%{opacity:0.38;transform:scale(1.06)} }
+  @keyframes scanLine   { 0%{top:-2px;opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{top:100%;opacity:0} }
+  @keyframes cornerFlash{ 0%,100%{opacity:0} 50%{opacity:0.55} }
+  @keyframes textGlitch { 0%,100%{clip-path:inset(0)} 5%{clip-path:inset(20% 0 60% 0);transform:translateX(-3px)} 10%{clip-path:inset(70% 0 5% 0);transform:translateX(3px)} 15%{clip-path:inset(0);transform:none} }
+  @keyframes vignettePulse { 0%,100%{opacity:0.7} 50%{opacity:1} }
+
+  /* ambient corner brackets */
+  .corner-bracket {
+    position: fixed; width: 22px; height: 22px; pointer-events: none; z-index: 0; opacity: 0;
+    animation: cornerFlash 6s ease-in-out infinite;
+  }
+  .corner-bracket::before,.corner-bracket::after { content:''; position:absolute; background:rgba(200,204,216,0.4); }
+  .corner-bracket.tl { top:18px;left:18px; animation-delay:0s; }
+  .corner-bracket.tr { top:18px;right:18px; animation-delay:1.5s; }
+  .corner-bracket.bl { bottom:18px;left:18px; animation-delay:3s; }
+  .corner-bracket.br { bottom:18px;right:18px; animation-delay:4.5s; }
+  .corner-bracket.tl::before,.corner-bracket.tr::before { top:0;height:2px;width:100%; }
+  .corner-bracket.bl::before,.corner-bracket.br::before { bottom:0;height:2px;width:100%; }
+  .corner-bracket.tl::after,.corner-bracket.bl::after  { left:0;width:2px;height:100%; }
+  .corner-bracket.tr::after,.corner-bracket.br::after  { right:0;width:2px;height:100%; }
+
+  /* scan line sweep across entire viewport */
+  #scan-sweep {
+    position: fixed; left: 0; right: 0; height: 1px; z-index: 0; pointer-events: none;
+    background: linear-gradient(to right, transparent 0%, rgba(200,204,216,0.25) 30%, rgba(200,204,216,0.55) 50%, rgba(200,204,216,0.25) 70%, transparent 100%);
+    filter: drop-shadow(0 0 4px rgba(200,204,216,0.6));
+    animation: scanLine 9s cubic-bezier(.4,0,.6,1) infinite;
+  }
+
+  /* floating ambient orbs */
+  .ambient-orb {
+    position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+    filter: blur(60px); animation: glowPulse 5s ease-in-out infinite;
+  }
+  #orb1 { width:260px;height:260px;background:rgba(180,190,210,0.07);left:-60px;top:30%;animation-delay:0s; animation-name:driftLeft,glowPulse; animation-duration:12s,5s; animation-timing-function:ease-in-out,ease-in-out; animation-iteration-count:infinite,infinite; }
+  #orb2 { width:200px;height:200px;background:rgba(180,190,210,0.05);right:-40px;top:55%;animation-delay:2s; animation-name:driftRight,glowPulse; animation-duration:14s,6s; animation-timing-function:ease-in-out,ease-in-out; animation-iteration-count:infinite,infinite; }
+  #orb3 { width:140px;height:140px;background:rgba(100,120,180,0.06);left:40%;bottom:-30px;animation-delay:4s; animation-name:driftLeft,glowPulse; animation-duration:10s,4s; animation-timing-function:ease-in-out,ease-in-out; animation-iteration-count:infinite,infinite; }
+
+  /* vignette pulse */
+  #vignette { position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,0.65) 100%);
+    animation: vignettePulse 8s ease-in-out infinite; }
   @keyframes cardRise { from{opacity:0;transform:translateY(22px) scale(0.97)} to{opacity:1;transform:translateY(0) scale(1)} }
   @keyframes headerReveal { from{opacity:0;transform:translateX(-12px)} to{opacity:1;transform:translateX(0)} }
   @keyframes lineGrow { from{width:0} to{width:100%} }
@@ -785,6 +831,16 @@
 </style>
 </head>
 <body>
+<!-- ambient page fx -->
+<div id="vignette"></div>
+<div id="scan-sweep"></div>
+<div id="orb1" class="ambient-orb"></div>
+<div id="orb2" class="ambient-orb"></div>
+<div id="orb3" class="ambient-orb"></div>
+<div class="corner-bracket tl"></div>
+<div class="corner-bracket tr"></div>
+<div class="corner-bracket bl"></div>
+<div class="corner-bracket br"></div>
 
 <!-- NAV -->
 <div class="nav">
@@ -1076,11 +1132,11 @@
   <rect width="300" height="400" fill="#000"/>
 
   <!-- ambient red radial glow behind head -->
-  <ellipse class="ambient" cx="150" cy="160" rx="110" ry="120" fill="#8b0000" filter="url(#ambientF)"/>
+  <ellipse class="ambient" cx="150" cy="160" rx="110" ry="120" fill="#1c2030" filter="url(#ambientF)"/>
 
   <g class="head-body">
     <!-- rim glow layer (blurred red silhouette behind black) -->
-    <use href="#silhPath" class="rim-glow" fill="none" stroke="#dd0000" stroke-width="3" filter="url(#rimGlowF)"/>
+    <use href="#silhPath" class="rim-glow" fill="none" stroke="#b0b8cc" stroke-width="3" filter="url(#rimGlowF)"/>
 
     <!-- main black silhouette -->
     <use href="#silhPath" fill="#080808"/>
@@ -1099,7 +1155,7 @@
     </g>
 
     <!-- smile arc -->
-    <path class="smile-glow" d="M 108,208 Q 150,248 192,208" fill="none" stroke="#dd0000" stroke-width="5" stroke-linecap="round" filter="url(#smileGlowF)"/>
+    <path class="smile-glow" d="M 108,208 Q 150,248 192,208" fill="none" stroke="#c0c8dc" stroke-width="5" stroke-linecap="round" filter="url(#smileGlowF)"/>
     <path d="M 108,208 Q 150,248 192,208" fill="none" stroke="#c8ccd8" stroke-width="2.5" stroke-linecap="round"/>
   </g>
 </svg>
