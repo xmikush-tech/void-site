@@ -577,7 +577,7 @@
     backdrop-filter: blur(12px);
   }
   .rk-copy-btn:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.3); transform: translateY(-1px); }
-  .rk-copy-btn.copied { background: rgba(74,222,128,0.18); border-color: rgba(74,222,128,0.4); color: #4ade80; }
+  .rk-copy-btn.copied { background: rgba(200,204,216,0.14); border-color: rgba(200,204,216,0.45); color: rgba(200,204,216,0.95); }
   .rk-countdown {
     display: none; align-items: center; gap: 8px;
     padding: 12px 24px; background: rgba(180,40,40,0.25);
@@ -1157,9 +1157,9 @@
               <span id="rkCmdText" style="display:none"></span>
               <span id="rkCursor" style="display:none"></span>
               <button id="rkCopyBtn" onclick="rkCopyCommand(this)"
-                style="width:100%;padding:14px;border-radius:40px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.12);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.2s;letter-spacing:0.3px;backdrop-filter:blur(12px)"
-                onmouseover="this.style.background='rgba(255,255,255,0.22)';this.style.borderColor='rgba(255,255,255,0.5)'"
-                onmouseout="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(255,255,255,0.25)'">
+                style="width:100%;padding:14px;border-radius:40px;border:1px solid rgba(200,204,216,0.28);background:rgba(200,204,216,0.09);color:rgba(200,204,216,0.92);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.2s;letter-spacing:0.3px;backdrop-filter:blur(12px)"
+                onmouseover="this.style.background='rgba(200,204,216,0.18)';this.style.borderColor='rgba(200,204,216,0.55)'"
+                onmouseout="this.style.background='rgba(200,204,216,0.09)';this.style.borderColor='rgba(200,204,216,0.28)'">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span data-i18n="copyCmd">Copy Command</span>
               </button>
@@ -1564,14 +1564,16 @@ function rkCopyCommand(btn) {
   // flash green — button stays visible and clickable
   const prev = btn.innerHTML;
   btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
-  btn.style.background = 'rgba(74,222,128,0.18)';
-  btn.style.borderColor = 'rgba(74,222,128,0.5)';
-  btn.style.boxShadow = '0 0 24px rgba(74,222,128,0.15)';
+  btn.style.background = 'rgba(200,204,216,0.16)';
+  btn.style.borderColor = 'rgba(200,204,216,0.55)';
+  btn.style.boxShadow = '0 0 20px rgba(200,204,216,0.12)';
+  btn.style.color = 'rgba(200,204,216,0.95)';
   setTimeout(() => {
     btn.innerHTML = prev;
-    btn.style.background = 'rgba(74,222,128,0.06)';
-    btn.style.borderColor = 'rgba(74,222,128,0.2)';
+    btn.style.background = 'rgba(200,204,216,0.09)';
+    btn.style.borderColor = 'rgba(200,204,216,0.28)';
     btn.style.boxShadow = 'none';
+    btn.style.color = 'rgba(200,204,216,0.92)';
   }, 2000);
 }
 
