@@ -198,7 +198,7 @@
   /* ── OVERVIEW NEW ── */
   .ov-layout { display: flex; gap: 20px; align-items: flex-start; }
   .ov-left { flex: 1; min-width: 0; }
-  .ov-right { width: 220px; flex-shrink: 0; }
+  .ov-right { width: 260px; flex-shrink: 0; }
 
   .ov-greeting { font-size: 26px; font-weight: 900; letter-spacing: -1px; margin-bottom: 4px; text-transform: uppercase; }
   .ov-greeting-sub { font-size: 13px; color: var(--text-dim); margin-bottom: 24px; }
@@ -268,7 +268,8 @@
   .ov-meta { display: flex; flex-direction: column; gap: 6px; }
   .ov-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
   .ov-meta-label { color: var(--text-dim); }
-  .ov-meta-val { color: var(--text); font-weight: 600; font-size: 12px; text-align: right; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ov-meta-val { color: var(--text); font-weight: 600; font-size: 12px; text-align: right; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ov-meta-val.discord-id { font-size: 10px; max-width: 175px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0; }
   .ov-licenses-count { text-align: center; }
   .ov-licenses-num { font-size: 36px; font-weight: 900; line-height: 1; }
   .ov-licenses-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); font-weight: 700; margin-top: 2px; }
@@ -656,7 +657,7 @@
               </div>
               <div class="ov-meta-row">
                 <span class="ov-meta-label">Discord ID</span>
-                <span class="ov-meta-val" id="ovMetaDiscord">—</span>
+                <span class="ov-meta-val discord-id" id="ovMetaDiscord">—</span>
               </div>
             </div>
             <div class="ov-divider"></div>
@@ -1132,7 +1133,8 @@ function renderDash(user) {
   // Time-based greeting
   const hour = new Date().getHours();
   const tod = hour < 12 ? 'GOOD MORNING' : hour < 18 ? 'GOOD AFTERNOON' : 'GOOD EVENING';
-  document.getElementById('ovGreeting').textContent = `${tod}, ${user.username.toUpperCase()}`;
+  const displayName = user.discord_username || user.username;
+  document.getElementById('ovGreeting').textContent = `${tod}, ${displayName.toUpperCase()}`;
   document.getElementById('ovGreetingSub').textContent = 'Welcome back to your Void dashboard';
 
   // Sidebar
@@ -1145,7 +1147,7 @@ function renderDash(user) {
   } else {
     avatarEl.textContent = user.username.charAt(0).toUpperCase();
   }
-  document.getElementById('ovMetaUser').textContent = user.username;
+  document.getElementById('ovMetaUser').textContent = user.discord_username || user.username;
   document.getElementById('ovMetaDiscord').textContent = user.discord_id || '—';
   document.getElementById('ovLicCount').textContent = (user.plan && user.plan !== 'none' && user.status === 'active') ? '1' : '0';
 
