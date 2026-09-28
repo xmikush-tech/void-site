@@ -510,6 +510,29 @@
     backdrop-filter: blur(12px); letter-spacing: 0.3px;
   }
 
+  /* ── TUTORIALS ── */
+  .tut-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 280px)); gap: 16px; }
+  .tut-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; cursor: pointer;
+    transition: transform 0.18s, border-color 0.18s;
+  }
+  .tut-card:hover { transform: translateY(-3px); border-color: var(--border-bright); }
+  .tut-thumb {
+    position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;
+  }
+  .tut-thumb-bg { position: absolute; inset: 0; }
+  .tut-play {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    z-index: 2; color: #fff;
+    background: rgba(0,0,0,0.3); transition: background 0.2s;
+  }
+  .tut-play svg { filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6)); }
+  .tut-card:hover .tut-play { background: rgba(0,0,0,0.15); }
+  .tut-body { padding: 14px 16px 16px; }
+  .tut-title { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 5px; }
+  .tut-desc { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
   @media (max-width: 640px) {
     .sidebar { display: none; }
     .main { padding: 24px 16px; }
@@ -539,7 +562,7 @@
       </svg>
     </span>ID
   </a>
-  <a href="index.html" class="nav-back">&larr; Back to site</a>
+  <a href="index.html" class="nav-back">← Back to site</a>
 </div>
 
 <div class="layout">
@@ -557,6 +580,10 @@
     </a>
     <a class="sidebar-item" id="sb-products" onclick="switchTab('products')" href="#">
       <span class="sidebar-icon">&#128722;</span> Products
+    </a>
+    <div style="padding:18px 20px 6px;font-size:10px;font-weight:800;letter-spacing:2px;color:#2a2a2a;text-transform:uppercase">Resources</div>
+    <a class="sidebar-item" id="sb-tutorials" onclick="switchTab('tutorials')" href="#">
+      <span class="sidebar-icon" style="filter:grayscale(1);">&#127908;</span> Tutorials
     </a>
   </div>
 
@@ -598,7 +625,7 @@
             <div class="lic-bar-wrap">
               <div class="lic-bar" id="licBar" style="width:0%"></div>
             </div>
-            <div class="lic-days-left" id="licDaysHint">&mdash;</div>
+            <div class="lic-days-left" id="licDaysHint">—</div>
           </div>
 
           <!-- Keys section -->
@@ -608,11 +635,11 @@
           <div class="lic-key-row">
             <span class="lic-key-badge">FIVEM</span>
             <div style="flex:1;min-width:0">
-              <div class="lic-key-val" id="licKeyVal">&mdash;</div>
+              <div class="lic-key-val" id="licKeyVal">—</div>
               <div class="lic-key-sub">Void License Key</div>
             </div>
             <span class="lic-key-plan-badge" id="licKeyPlanBadge">NONE</span>
-            <button class="lic-key-copy" onclick="copyLicKey(this)" title="Copy key">&u2358;</button>
+            <button class="lic-key-copy" onclick="copyLicKey(this)" title="Copy key">⍘</button>
           </div>
 
           <div id="launchCmdSection" style="display:none"></div>
@@ -625,11 +652,11 @@
             <div class="ov-meta">
               <div class="ov-meta-row">
                 <span class="ov-meta-label">Account</span>
-                <span class="ov-meta-val" id="ovMetaUser">&mdash;</span>
+                <span class="ov-meta-val" id="ovMetaUser">—</span>
               </div>
               <div class="ov-meta-row">
                 <span class="ov-meta-label">Discord ID</span>
-                <span class="ov-meta-val" id="ovMetaDiscord">&mdash;</span>
+                <span class="ov-meta-val" id="ovMetaDiscord">—</span>
               </div>
             </div>
             <div class="ov-divider"></div>
@@ -696,7 +723,7 @@
                 <div style="width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:0 0 6px rgba(255,95,87,0.5)"></div>
                 <div style="width:10px;height:10px;border-radius:50%;background:#febc2e;box-shadow:0 0 6px rgba(254,188,46,0.4)"></div>
                 <div style="width:10px;height:10px;border-radius:50%;background:#28c840;box-shadow:0 0 6px rgba(40,200,64,0.5)"></div>
-                <span style="font-size:11px;color:#333;margin-left:8px;font-family:'JetBrains Mono',monospace;letter-spacing:0.5px">void_loader &mdash; cmd.exe</span>
+                <span style="font-size:11px;color:#333;margin-left:8px;font-family:'JetBrains Mono',monospace;letter-spacing:0.5px">void_loader — cmd.exe</span>
               </div>
               <div style="font-size:10px;color:#2a4a2e;font-family:'JetBrains Mono',monospace;letter-spacing:1px;background:rgba(74,222,128,0.06);padding:3px 9px;border-radius:4px;border:1px solid rgba(74,222,128,0.1)">READY</div>
             </div>
@@ -734,7 +761,7 @@
     <div id="productsBox">
       <div class="prod-header">
         <h1>Products</h1>
-        <p>Get a new license &mdash; instant delivery to your email</p>
+        <p>Get a new license — instant delivery to your email</p>
       </div>
       <div class="prod-grid">
 
@@ -806,6 +833,67 @@
       </div>
     </div>
 
+    <!-- TUTORIALS -->
+    <div id="tutorialsBox" style="display:none">
+      <div class="page-title">TUTORIALS</div>
+      <div class="page-sub">Learn how to set up and use your products</div>
+
+      <!-- FiveM External section -->
+      <div style="margin-bottom:32px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <div style="font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--text)">TUTORIAL EXTERNAL</div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:5px;background:rgba(6,182,212,0.12);color:#06b6d4;border:1px solid rgba(6,182,212,0.25)">EXTERNAL</div>
+        </div>
+        <div class="tut-grid">
+
+          <!-- Card 1 -->
+          <div class="tut-card" onclick="openTutVideo('https://www.youtube.com/watch?v=dQw4w9WgXcQ','Set Up FiveM External')">
+            <div class="tut-thumb">
+              <div class="tut-play">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+              </div>
+              <div style="position:absolute;top:10px;right:10px;width:26px;height:26px;background:rgba(0,0,0,0.5);border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.15)">
+                <svg width="12" height="12" viewBox="0 0 28 28" style="overflow:visible"><g style="transform-origin:14px 14px;animation:bh-spin 4s linear infinite"><ellipse cx="14" cy="14" rx="12" ry="3.5" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.2" transform="rotate(-35 14 14)"/></g><circle cx="14" cy="14" r="6" fill="#000"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="0.8"/></svg>
+              </div>
+              <div class="tut-thumb-bg" style="background:linear-gradient(135deg,#0a0a0a 0%,#111 50%,#0d0d0d 100%)">
+                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.12">
+                  <svg width="80" height="80" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                </div>
+                <div style="position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(to top,rgba(0,0,0,0.8),transparent)"></div>
+              </div>
+            </div>
+            <div class="tut-body">
+              <div class="tut-title">Set Up FiveM External</div>
+              <div class="tut-desc">How to install and configure the External correctly.</div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="tut-card" onclick="openTutVideo('https://www.youtube.com/watch?v=dQw4w9WgXcQ','How to Use the Menu/UI')">
+            <div class="tut-thumb">
+              <div class="tut-play">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+              </div>
+              <div style="position:absolute;top:10px;right:10px;width:26px;height:26px;background:rgba(0,0,0,0.5);border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.15)">
+                <svg width="12" height="12" viewBox="0 0 28 28" style="overflow:visible"><g style="transform-origin:14px 14px;animation:bh-spin 4s linear infinite"><ellipse cx="14" cy="14" rx="12" ry="3.5" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.2" transform="rotate(-35 14 14)"/></g><circle cx="14" cy="14" r="6" fill="#000"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="0.8"/></svg>
+              </div>
+              <div class="tut-thumb-bg" style="background:linear-gradient(135deg,#0a0a12 0%,#0d0d1a 50%,#080810 100%)">
+                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.10">
+                  <svg width="80" height="80" viewBox="0 0 24 24" fill="white"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+                </div>
+                <div style="position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(to top,rgba(0,0,0,0.8),transparent)"></div>
+              </div>
+            </div>
+            <div class="tut-body">
+              <div class="tut-title">How to Use the Menu/UI</div>
+              <div class="tut-desc">Full tutorial showing the menu and the External interface.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
     <!-- KEY SETTINGS -->
     <div id="keysBox">
       <div class="page-title">KEY SETTINGS</div>
@@ -848,11 +936,11 @@
           <div class="hwid-meta">
             <div class="hwid-meta-row">
               <span class="hwid-meta-label">Device Status</span>
-              <span class="hwid-meta-val" id="hwidDeviceStatus">&mdash;</span>
+              <span class="hwid-meta-val" id="hwidDeviceStatus">—</span>
             </div>
             <div class="hwid-meta-row">
               <span class="hwid-meta-label">Last Reset</span>
-              <span class="hwid-meta-val" id="hwidLastReset">&mdash;</span>
+              <span class="hwid-meta-val" id="hwidLastReset">—</span>
             </div>
             <div class="hwid-meta-row">
               <span class="hwid-meta-label">Cooldown Period</span>
@@ -869,7 +957,7 @@
         <!-- HWID COOLDOWN -->
         <div class="hwid-card">
           <div class="hwid-card-title">HWID Reset Cooldown</div>
-          <div class="hwid-card-sub">Keys locked for reset &mdash; waiting cooldown period</div>
+          <div class="hwid-card-sub">Keys locked for reset — waiting cooldown period</div>
           <div class="cooldown-empty">
             <div class="cooldown-check">&#9989;</div>
             <span>No keys in cooldown right now</span>
@@ -896,7 +984,8 @@ function switchTab(tab) {
   document.getElementById('redeemedBox').style.display = 'none';
   document.getElementById('keysBox').style.display = 'none';
   document.getElementById('productsBox').style.display = 'none';
-  ['sb-overview','sb-redeemed','sb-keys','sb-products'].forEach(id => {
+  document.getElementById('tutorialsBox').style.display = 'none';
+  ['sb-overview','sb-redeemed','sb-keys','sb-products','sb-tutorials'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove('active');
   });
@@ -920,6 +1009,9 @@ function switchTab(tab) {
   } else if (tab === 'products') {
     showBox('productsBox');
     document.getElementById('sb-products').classList.add('active');
+  } else if (tab === 'tutorials') {
+    showBox('tutorialsBox');
+    document.getElementById('sb-tutorials').classList.add('active');
   } else {
     showBox('keysBox');
     document.getElementById('sb-keys').classList.add('active');
@@ -1052,7 +1144,7 @@ function renderDash(user) {
     avatarEl.textContent = user.username.charAt(0).toUpperCase();
   }
   document.getElementById('ovMetaUser').textContent = user.username;
-  document.getElementById('ovMetaDiscord').textContent = user.discord_id || '&mdash;';
+  document.getElementById('ovMetaDiscord').textContent = user.discord_id || '—';
   document.getElementById('ovLicCount').textContent = (user.plan && user.plan !== 'none' && user.status === 'active') ? '1' : '0';
 
   // License card
@@ -1066,7 +1158,7 @@ function renderDash(user) {
 
     if (user.plan === 'lifetime' || !user.expires_at) {
       document.getElementById('licProgressLeft').textContent = 'Lifetime';
-      document.getElementById('licProgressPct').textContent = '&infin;';
+      document.getElementById('licProgressPct').textContent = '∞';
       document.getElementById('licBar').style.width = '100%';
       document.getElementById('licDaysHint').textContent = 'Never expires';
     } else {
@@ -1078,14 +1170,14 @@ function renderDash(user) {
       document.getElementById('licBar').style.width = `${pct}%`;
       document.getElementById('licDaysHint').textContent = user.expires_at
         ? `Expires ${new Date(user.expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`
-        : '&mdash;';
+        : '—';
     }
   } else {
     licCard.style.display = 'none';
   }
 
   // Key row
-  document.getElementById('licKeyVal').textContent = user.license_key || 'No key &mdash; redeem one in Key Settings';
+  document.getElementById('licKeyVal').textContent = user.license_key || 'No key — redeem one in Key Settings';
   document.getElementById('licKeyPlanBadge').textContent = user.plan ? user.plan.toUpperCase() : 'NONE';
 
   // Launch command — only show when there's an active license key
@@ -1095,7 +1187,7 @@ function renderDash(user) {
     const previewEl = document.getElementById('launchCmdPreview');
     // show truncated preview so user knows what to expect
     const cmd = buildLaunchCmd(user.license_key);
-    previewEl.textContent = cmd.slice(0, 70) + '&hellip;';
+    previewEl.textContent = cmd.slice(0, 70) + '…';
     previewEl.title = cmd; // full cmd on hover
   } else {
     launchSection.style.display = 'none';
@@ -1113,7 +1205,7 @@ function populateHwidSelect() {
     sel.appendChild(opt);
     sel.value = currentUser.license_key;
     document.getElementById('hwidDeviceStatus').textContent = currentUser.hwid_bound ? 'Device linked' : 'No device linked yet';
-    document.getElementById('hwidLastReset').textContent = currentUser.hwid_resets > 0 ? `${currentUser.hwid_resets} reset(s) used` : '&mdash;';
+    document.getElementById('hwidLastReset').textContent = currentUser.hwid_resets > 0 ? `${currentUser.hwid_resets} reset(s) used` : '—';
   }
 }
 
@@ -1215,6 +1307,19 @@ function openBuyModal() {
 function closeBuyModal() {
   document.getElementById('buyModal').style.display = 'none';
 }
+
+function openTutVideo(url, title) {
+  // convert youtube watch url to embed
+  const embed = url.replace('watch?v=', 'embed/') + '?autoplay=1&rel=0';
+  const m = document.getElementById('tutModal');
+  document.getElementById('tutModalTitle').textContent = title;
+  document.getElementById('tutModalFrame').src = embed;
+  m.style.display = 'flex';
+}
+function closeTutModal() {
+  document.getElementById('tutModalFrame').src = '';
+  document.getElementById('tutModal').style.display = 'none';
+}
 </script>
 
 <!-- BUY MODAL -->
@@ -1245,8 +1350,21 @@ function closeBuyModal() {
 </div>
 
 
+<!-- TUTORIAL VIDEO MODAL -->
+<div id="tutModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;flex-direction:column;gap:16px;" onclick="if(event.target===this)closeTutModal()">
+  <div style="width:min(820px,94vw)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:0 2px">
+      <div id="tutModalTitle" style="font-size:15px;font-weight:800;color:#fff;letter-spacing:0.3px"></div>
+      <button onclick="closeTutModal()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:#888;font-size:18px;width:32px;height:32px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'">&#x2715;</button>
+    </div>
+    <div style="width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#000">
+      <iframe id="tutModalFrame" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="display:block"></iframe>
+    </div>
+  </div>
+</div>
+
 <script>
-// ── CSS Snow ──────────────────────────────────────────────────────────────────────
+// ── CSS Snow ────────────────────────────────────────────────────────────────────────────────
 (function() {
   for (let i = 0; i < 90; i++) {
     const f = document.createElement('div');
