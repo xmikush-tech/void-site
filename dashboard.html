@@ -1487,19 +1487,16 @@ function switchTab(tab) {
     el.style.opacity = '1';
     el.style.transform = 'none';
     el.style.animation = 'none';
-    // ensure all child cards are visible, then stagger animate
-    el.querySelectorAll('.dash-card,.ks-card,.tut-card,.prod-card,.section-enter,.hwid-card,.hwid-grid,div[class]').forEach(c => {
-      c.style.opacity = '1';
-      c.style.animation = 'none';
-    });
-    let i = 0;
-    el.querySelectorAll('.dash-card,.ks-card,.tut-card,.prod-card,.hwid-card').forEach(c => {
-      const delay = 0.04 + i * 0.07;
+    el.querySelectorAll('.dash-card,.ks-card,.tut-card,.prod-card,.section-enter,.hwid-card').forEach((c, i) => {
+      c.style.transition = 'none';
       c.style.opacity = '0';
-      c.style.transform = 'translateY(16px)';
-      c.style.transition = `opacity 0.32s ease ${delay}s, transform 0.32s ease ${delay}s`;
-      setTimeout(() => { c.style.opacity = '1'; c.style.transform = 'translateY(0)'; }, 10);
-      i++;
+      c.style.transform = 'translateY(18px)';
+      const delay = 50 + i * 70;
+      setTimeout(() => {
+        c.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+        c.style.opacity = '1';
+        c.style.transform = 'translateY(0)';
+      }, delay);
     });
   }
 
