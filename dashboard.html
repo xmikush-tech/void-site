@@ -728,31 +728,12 @@
 
   /* ── NEW AMBIENT ANIMATIONS ── */
 
-  /* grid + col-fx removed */
+  /* old bg fx removed */
   #grid-bg { display:none; }
   #noise-veil { display:none; }
   #col-fx { display:none; }
-
-  /* ── AURORA LINES ── */
-  #aurora {
-    position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
-  }
-  .aurora-line {
-    position:absolute; left:-20%; width:140%; height:var(--h);
-    border-radius:50%;
-    background: var(--c);
-    filter: blur(var(--b));
-    opacity:0;
-    animation: auroraFloat var(--dur) ease-in-out infinite var(--delay);
-    transform-origin: center center;
-  }
-  @keyframes auroraFloat {
-    0%   { opacity:0;    transform:translateY(var(--from)) scaleX(1); }
-    15%  { opacity:var(--op); }
-    50%  { transform:translateY(var(--mid))  scaleX(1.06); }
-    85%  { opacity:var(--op); }
-    100% { opacity:0;    transform:translateY(var(--to))   scaleX(1); }
-  }
+  #aurora { display:none; }
+  .data-particle { display:none !important; }
 
   /* 2. Logo glitch — more aggressive, auto-fires every 6s too */
   .nav-logo { animation: logoAutoGlitch 6s ease-in-out infinite; }
@@ -921,22 +902,7 @@
 <!-- ambient page fx -->
 <div id="vignette"></div>
 <div id="grid-bg"></div>
-<div id="noise-veil"></div>
-<div id="col-fx"></div>
-<div id="aurora"></div>
-<div id="scanline-sweep"></div>
-<div class="data-particle" style="left:5%;--dur:12s;animation-delay:0s"></div>
-<div class="data-particle" style="left:13%;--dur:15s;animation-delay:2s"></div>
-<div class="data-particle" style="left:22%;--dur:10s;animation-delay:5s"></div>
-<div class="data-particle" style="left:31%;--dur:13s;animation-delay:1s"></div>
-<div class="data-particle" style="left:42%;--dur:11s;animation-delay:8s"></div>
-<div class="data-particle" style="left:51%;--dur:14s;animation-delay:3s"></div>
-<div class="data-particle" style="left:60%;--dur:9s;animation-delay:6s"></div>
-<div class="data-particle" style="left:70%;--dur:12s;animation-delay:0.5s"></div>
-<div class="data-particle" style="left:79%;--dur:16s;animation-delay:4s"></div>
-<div class="data-particle" style="left:87%;--dur:11s;animation-delay:7s"></div>
-<div class="data-particle" style="left:94%;--dur:13s;animation-delay:2.5s"></div>
-<div class="data-particle" style="left:38%;--dur:10s;animation-delay:9s"></div>
+<canvas id="nebula-canvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
 
 <!-- NAV -->
 <div class="nav">
@@ -2108,23 +2074,53 @@ function closeTutModal() {
 </script>
 
 <script>
-/* aurora lines */
+/* nebula canvas — slow drifting gaussian blobs */
 (function(){
-  const el = document.getElementById('aurora');
-  if (!el) return;
-  const lines = [
-    { top:'18%', h:'120px', b:'55px', c:'radial-gradient(ellipse, rgba(180,190,220,0.09) 0%, transparent 70%)', dur:'22s', delay:'0s',  from:'-30px', mid:'0px',   to:'30px',  op:'1' },
-    { top:'36%', h:'80px',  b:'40px', c:'radial-gradient(ellipse, rgba(160,170,210,0.07) 0%, transparent 70%)', dur:'28s', delay:'5s',  from:'20px',  mid:'-10px', to:'-30px', op:'1' },
-    { top:'52%', h:'100px', b:'50px', c:'radial-gradient(ellipse, rgba(200,204,216,0.08) 0%, transparent 70%)', dur:'19s', delay:'9s',  from:'-20px', mid:'15px',  to:'25px',  op:'1' },
-    { top:'70%', h:'90px',  b:'45px', c:'radial-gradient(ellipse, rgba(150,165,205,0.06) 0%, transparent 70%)', dur:'25s', delay:'3s',  from:'10px',  mid:'-20px', to:'-10px', op:'1' },
-    { top:'8%',  h:'60px',  b:'35px', c:'radial-gradient(ellipse, rgba(220,222,235,0.05) 0%, transparent 70%)', dur:'32s', delay:'14s', from:'-15px', mid:'5px',   to:'20px',  op:'1' },
+  const cv = document.getElementById('nebula-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+
+  function resize() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const blobs = [
+    { x:0.15, y:0.25, rx:0.35, ry:0.22, alpha:0.07, vx:0.00012, vy:0.00008 },
+    { x:0.75, y:0.55, rx:0.30, ry:0.25, alpha:0.06, vx:-0.00009, vy:0.00011 },
+    { x:0.50, y:0.80, rx:0.40, ry:0.20, alpha:0.05, vx:0.00007, vy:-0.00013 },
+    { x:0.85, y:0.15, rx:0.25, ry:0.18, alpha:0.05, vx:-0.00011, vy:0.00007 },
+    { x:0.30, y:0.65, rx:0.28, ry:0.22, alpha:0.04, vx:0.00010, vy:-0.00009 },
   ];
-  lines.forEach(l => {
-    const d = document.createElement('div');
-    d.className = 'aurora-line';
-    d.style.cssText = `top:${l.top};--h:${l.h};--b:${l.b};--c:${l.c};--dur:${l.dur};--delay:${l.delay};--from:${l.from};--mid:${l.mid};--to:${l.to};--op:${l.op}`;
-    el.appendChild(d);
-  });
+
+  let t = 0;
+  function draw() {
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+
+    blobs.forEach(b => {
+      const bx = (b.x + Math.sin(t * b.vx * 6000 + b.y * 10) * 0.08) * W;
+      const by = (b.y + Math.cos(t * b.vy * 6000 + b.x * 10) * 0.06) * H;
+      const rx = b.rx * W;
+      const ry = b.ry * H;
+
+      const g = ctx.createRadialGradient(bx, by, 0, bx, by, Math.max(rx, ry));
+      g.addColorStop(0,   `rgba(200,204,220,${b.alpha})`);
+      g.addColorStop(0.5, `rgba(180,188,210,${b.alpha * 0.4})`);
+      g.addColorStop(1,   'rgba(0,0,0,0)');
+
+      ctx.save();
+      ctx.scale(1, ry / rx);
+      ctx.beginPath();
+      ctx.arc(bx, by * (rx / ry), rx, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.restore();
+    });
+
+    t += 16;
+    requestAnimationFrame(draw);
+  }
+  draw();
 })();
 </script>
 
