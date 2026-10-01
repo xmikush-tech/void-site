@@ -701,35 +701,6 @@
   @keyframes silverCardGlow { 0%,100%{border-color:rgba(200,204,216,0.08)} 50%{border-color:rgba(200,204,216,0.22)} }
 
 
-  /* ── GLITCH LINES ── */
-  #glitch-lines {
-    position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden;
-  }
-  #glitch-lines::before {
-    content:''; position:absolute; left:0; width:100%; height:1px;
-    background:rgba(200,204,216,0.25);
-    animation:glitchLine1 9s ease-in-out infinite;
-    opacity:0;
-  }
-  #glitch-lines::after {
-    content:''; position:absolute; left:0; width:60%; height:1px;
-    background:rgba(200,204,216,0.15);
-    animation:glitchLine2 13s ease-in-out infinite 4s;
-    opacity:0;
-  }
-  @keyframes glitchLine1 {
-    0%,94%,100% { opacity:0; top:30%; }
-    95%  { opacity:1; top:30%; width:100%; }
-    96%  { opacity:0.6; top:31%; width:70%; }
-    97%  { opacity:1; top:30.5%; width:100%; }
-    98%  { opacity:0; }
-  }
-  @keyframes glitchLine2 {
-    0%,90%,100% { opacity:0; top:65%; }
-    91%  { opacity:0.8; top:65%; width:60%; }
-    92%  { opacity:0.3; top:64%; width:40%; }
-    93%  { opacity:0; }
-  }
 
   /* ── ESP SKELETONS ── */
   .esp-skeleton {
@@ -806,22 +777,6 @@
   /* data-particle — fully hidden */
   .data-particle { display:none !important; }
 
-  /* horizontal scanline sweep */
-  #scanline-sweep {
-    position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;
-  }
-  #scanline-sweep::after {
-    content:''; position:absolute; left:0; width:100%; height:2px;
-    background:linear-gradient(90deg, transparent 0%, rgba(200,204,216,0.12) 30%, rgba(200,204,216,0.18) 50%, rgba(200,204,216,0.12) 70%, transparent 100%);
-    animation: scanSweep 7s ease-in-out infinite;
-    opacity:0;
-  }
-  @keyframes scanSweep {
-    0%   { top:-2px; opacity:0; }
-    5%   { opacity:1; }
-    95%  { opacity:0.7; }
-    100% { top:100%; opacity:0; }
-  }
 
   /* 4. Sidebar active tab typing cursor — brighter */
   .sidebar-item.active::after {
@@ -2099,7 +2054,6 @@ function closeTutModal() {
 
 <!-- RADAR WIDGET -->
 <!-- glitch lines overlay -->
-<div id="glitch-lines"></div>
 
 
 <!-- ESP SKELETONS (decorative — proper joint-based, bright white, fade in/out) -->
