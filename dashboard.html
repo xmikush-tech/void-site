@@ -736,22 +736,30 @@
   .data-particle { display:none !important; }
 
   /* 2. Logo glitch — more aggressive, auto-fires every 6s too */
-  .nav-logo { animation: logoAutoGlitch 6s ease-in-out infinite; }
-  .nav-logo:hover { animation: logoGlitch 0.5s steps(1) infinite; }
-  @keyframes logoAutoGlitch {
-    0%,88%,100% { text-shadow:none; letter-spacing:6px; }
-    90% { text-shadow:-3px 0 #ff3333, 3px 0 #33ccff; letter-spacing:9px; clip-path:inset(10% 0 70% 0); }
-    92% { text-shadow:3px 0 #ff3333,-3px 0 #33ccff; letter-spacing:4px; clip-path:inset(60% 0 10% 0); }
-    94% { text-shadow:none; letter-spacing:6px; clip-path:none; }
-    96% { text-shadow:-2px 0 #33ccff; letter-spacing:8px; }
-    98% { text-shadow:none; letter-spacing:6px; }
+  .nav-logo {
+    animation: logoGlow 4s ease-in-out infinite;
   }
-  @keyframes logoGlitch {
-    0%  { text-shadow:-3px 0 #ff3333, 3px 0 #33ccff; letter-spacing:10px; }
-    25% { text-shadow:3px 0 #ff3333,-3px 0 #33ccff; letter-spacing:4px; }
-    50% { text-shadow:-2px 1px #ff3333, 2px -1px #33ccff; letter-spacing:8px; }
-    75% { text-shadow:none; letter-spacing:5px; }
-    100%{ text-shadow:-3px 0 #ff3333, 3px 0 #33ccff; letter-spacing:10px; }
+  @keyframes logoGlow {
+    0%,100% {
+      text-shadow: 0 0 8px rgba(200,204,216,0.0);
+      letter-spacing: 6px;
+      opacity: 0.75;
+    }
+    50% {
+      text-shadow: 0 0 18px rgba(200,204,216,0.55), 0 0 40px rgba(200,204,216,0.2);
+      letter-spacing: 8px;
+      opacity: 1;
+    }
+  }
+  .nav-logo:hover {
+    animation: logoGlowHover 0.3s ease forwards;
+  }
+  @keyframes logoGlowHover {
+    to {
+      text-shadow: 0 0 22px rgba(200,204,216,0.8), 0 0 50px rgba(200,204,216,0.3);
+      letter-spacing: 9px;
+      opacity: 1;
+    }
   }
 
   /* data-particle — fully hidden */
