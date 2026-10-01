@@ -652,7 +652,6 @@
   @keyframes silverShimmer { 0%{background-position:200% center} 100%{background-position:-200% center} }
   @keyframes silverGlow { 0%,100%{opacity:0.4} 50%{opacity:1} }
   @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-  @keyframes scanSweep { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
   @keyframes dotBlink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(0.6)} }
   @keyframes skelWalk { 0%,100%{transform:translateY(0) scaleX(1)} 50%{transform:translateY(-4px) scaleX(1)} }
   @keyframes skelArm { 0%,100%{transform:rotate(-20deg)} 50%{transform:rotate(20deg)} }
@@ -660,51 +659,50 @@
   @keyframes espFade { 0%,100%{opacity:0} 20%,80%{opacity:1} }
   @keyframes silverCardGlow { 0%,100%{border-color:rgba(200,204,216,0.08)} 50%{border-color:rgba(200,204,216,0.22)} }
 
-  /* ── RADAR ── */
-  #radar-widget {
-    position:fixed; bottom:28px; right:28px; z-index:500;
-    width:160px; height:160px; border-radius:50%;
-    background:radial-gradient(circle, #080808 60%, #050505 100%);
-    border:1px solid rgba(200,204,216,0.25);
-    box-shadow:0 0 30px rgba(0,0,0,0.9), inset 0 0 20px rgba(0,0,0,0.6), 0 0 18px rgba(200,204,216,0.1);
-    overflow:hidden;
-    cursor:default;
+  /* ── TERMINAL READOUT (bottom-left) ── */
+  #term-readout {
+    position:fixed; bottom:24px; left:24px; z-index:500;
+    font-family:'JetBrains Mono','Courier New',monospace;
+    font-size:10px; line-height:1.7; color:rgba(200,204,216,0.35);
+    pointer-events:none; letter-spacing:0.5px;
+    text-shadow:0 0 8px rgba(200,204,216,0.2);
   }
-  #radar-widget::before {
-    content:''; position:absolute; inset:0; border-radius:50%;
-    background: repeating-radial-gradient(circle, transparent 0, transparent 28px, rgba(200,204,216,0.08) 29px, transparent 30px);
+  #term-readout .tr-line { display:block; }
+  #term-readout .tr-cursor {
+    display:inline-block; width:6px; height:10px;
+    background:rgba(200,204,216,0.4); margin-left:2px; vertical-align:middle;
+    animation:trBlink 1s step-end infinite;
   }
-  #radar-widget::after {
-    content:''; position:absolute; top:50%; left:50%;
-    width:2px; height:50%; transform-origin:top center;
-    background:linear-gradient(to bottom, rgba(220,224,240,1) 0%, rgba(200,204,216,0.6) 40%, transparent 100%);
-    filter:drop-shadow(0 0 5px rgba(200,204,216,0.95)) drop-shadow(0 0 2px rgba(255,255,255,0.9));
-    animation:scanSweep 2.5s linear infinite;
+  @keyframes trBlink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ── GLITCH LINES ── */
+  #glitch-lines {
+    position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden;
   }
-  .radar-cross {
-    position:absolute; inset:0; pointer-events:none;
+  #glitch-lines::before {
+    content:''; position:absolute; left:0; width:100%; height:1px;
+    background:rgba(200,204,216,0.25);
+    animation:glitchLine1 9s ease-in-out infinite;
+    opacity:0;
   }
-  .radar-cross::before {
-    content:''; position:absolute; top:50%; left:0; right:0; height:1px;
-    background:rgba(200,204,216,0.14); transform:translateY(-50%);
+  #glitch-lines::after {
+    content:''; position:absolute; left:0; width:60%; height:1px;
+    background:rgba(200,204,216,0.15);
+    animation:glitchLine2 13s ease-in-out infinite 4s;
+    opacity:0;
   }
-  .radar-cross::after {
-    content:''; position:absolute; left:50%; top:0; bottom:0; width:1px;
-    background:rgba(200,204,216,0.14); transform:translateX(-50%);
+  @keyframes glitchLine1 {
+    0%,94%,100% { opacity:0; top:30%; }
+    95%  { opacity:1; top:30%; width:100%; }
+    96%  { opacity:0.6; top:31%; width:70%; }
+    97%  { opacity:1; top:30.5%; width:100%; }
+    98%  { opacity:0; }
   }
-  .radar-dot {
-    position:absolute; width:6px; height:6px; border-radius:50%;
-    background:#ff1a1a; box-shadow:0 0 10px rgba(255,0,0,0.9), 0 0 20px rgba(255,0,0,0.4);
-    animation:dotBlink 1.8s ease-in-out infinite;
-  }
-  .radar-label {
-    position:absolute; bottom:-24px; left:50%; transform:translateX(-50%);
-    font-size:9px; font-weight:800; letter-spacing:2px; color:var(--silver-dim);
-    white-space:nowrap; text-transform:uppercase;
-  }
-  .radar-ring-label {
-    position:absolute; top:2px; left:50%; transform:translateX(-50%);
-    font-size:8px; color:#000; letter-spacing:1px; font-weight:800;
+  @keyframes glitchLine2 {
+    0%,90%,100% { opacity:0; top:65%; }
+    91%  { opacity:0.8; top:65%; width:60%; }
+    92%  { opacity:0.3; top:64%; width:40%; }
+    93%  { opacity:0; }
   }
 
   /* ── ESP SKELETONS ── */
@@ -2094,20 +2092,10 @@ function closeTutModal() {
 </div>
 
 <!-- RADAR WIDGET -->
-<div id="radar-widget">
-  <div class="radar-cross"></div>
-  <div class="radar-ring-label">VOID</div>
-  <!-- Red enemy dots — positions in % from center -->
-  <div class="radar-dot" style="left:38%;top:28%;animation-delay:0s"></div>
-  <div class="radar-dot" style="left:62%;top:42%;animation-delay:0.4s;width:4px;height:4px"></div>
-  <div class="radar-dot" style="left:25%;top:58%;animation-delay:0.8s"></div>
-  <div class="radar-dot" style="left:70%;top:22%;animation-delay:1.2s;width:3px;height:3px"></div>
-  <div class="radar-dot" style="left:55%;top:68%;animation-delay:0.6s"></div>
-  <div class="radar-dot" style="left:18%;top:35%;animation-delay:1.5s;width:4px;height:4px"></div>
-  <!-- Center friendly dot -->
-  <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;background:#c8ccd8;box-shadow:0 0 8px rgba(200,204,216,0.9)"></div>
-  <div class="radar-label" data-i18n="radarLabel">RADAR</div>
-</div>
+<!-- terminal readout bottom-left -->
+<div id="term-readout"></div>
+<!-- glitch lines overlay -->
+<div id="glitch-lines"></div>
 
 
 <!-- ESP SKELETONS (decorative — proper joint-based, bright white, fade in/out) -->
@@ -2126,6 +2114,51 @@ function closeTutModal() {
     f.style.cssText = `width:${size}px;height:${size}px;left:${left}%;top:-8px;opacity:${op};--drift:${drift}px;animation:snowFall ${dur}s linear ${delay}s infinite`;
     document.body.appendChild(f);
   }
+})();
+</script>
+
+<script>
+/* terminal readout typing loop */
+(function(){
+  const lines = [
+    'sys.init        [OK]',
+    'bypass.drv      [OK]',
+    'mem.hook        [OK]',
+    'esp.overlay     [OK]',
+    'aimbot.core     [OK]',
+    'void.exe        [RUNNING]',
+  ];
+  const el = document.getElementById('term-readout');
+  if (!el) return;
+  let li = 0, ci = 0, phase = 'type'; // type | pause | erase
+  const cursor = document.createElement('span');
+  cursor.className = 'tr-cursor';
+  const lineEl = document.createElement('span');
+  lineEl.className = 'tr-line';
+  el.appendChild(lineEl);
+  el.appendChild(cursor);
+  let history = [];
+
+  function tick() {
+    if (phase === 'type') {
+      lineEl.textContent = lines[li].slice(0, ++ci);
+      if (ci >= lines[li].length) { phase = 'pause'; setTimeout(tick, 900); return; }
+      setTimeout(tick, 55 + Math.random()*40);
+    } else if (phase === 'pause') {
+      // commit line to history, start next
+      const h = document.createElement('span');
+      h.className = 'tr-line';
+      h.textContent = lines[li];
+      el.insertBefore(h, lineEl);
+      history.push(h);
+      if (history.length > 5) { const old = history.shift(); old.remove(); }
+      li = (li + 1) % lines.length;
+      ci = 0; lineEl.textContent = '';
+      phase = 'type';
+      setTimeout(tick, 400);
+    }
+  }
+  setTimeout(tick, 1200);
 })();
 </script>
 
