@@ -659,21 +659,6 @@
   @keyframes espFade { 0%,100%{opacity:0} 20%,80%{opacity:1} }
   @keyframes silverCardGlow { 0%,100%{border-color:rgba(200,204,216,0.08)} 50%{border-color:rgba(200,204,216,0.22)} }
 
-  /* ── TERMINAL READOUT (bottom-left) ── */
-  #term-readout {
-    position:fixed; bottom:24px; left:24px; z-index:500;
-    font-family:'JetBrains Mono','Courier New',monospace;
-    font-size:10px; line-height:1.7; color:rgba(200,204,216,0.35);
-    pointer-events:none; letter-spacing:0.5px;
-    text-shadow:0 0 8px rgba(200,204,216,0.2);
-  }
-  #term-readout .tr-line { display:block; }
-  #term-readout .tr-cursor {
-    display:inline-block; width:6px; height:10px;
-    background:rgba(200,204,216,0.4); margin-left:2px; vertical-align:middle;
-    animation:trBlink 1s step-end infinite;
-  }
-  @keyframes trBlink { 0%,100%{opacity:1} 50%{opacity:0} }
 
   /* ── GLITCH LINES ── */
   #glitch-lines {
@@ -772,16 +757,8 @@
     100%{ text-shadow:-3px 0 #ff3333, 3px 0 #33ccff; letter-spacing:10px; }
   }
 
-  /* 3. Ambient center glow — slow breathing radial */
-  #ambient-glow {
-    position:fixed; inset:0; pointer-events:none; z-index:0;
-    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(200,204,216,0.04) 0%, transparent 70%);
-    animation: ambientBreathe 8s ease-in-out infinite;
-  }
-  @keyframes ambientBreathe {
-    0%,100% { opacity:0.4; transform:scale(1); }
-    50%     { opacity:1;   transform:scale(1.08); }
-  }
+  /* data-particle — fully hidden */
+  .data-particle { display:none !important; }
 
   /* horizontal scanline sweep */
   #scanline-sweep {
@@ -799,9 +776,6 @@
     95%  { opacity:0.7; }
     100% { top:100%; opacity:0; }
   }
-
-  /* data-particle kept but invisible (DOM used, just hide) */
-  .data-particle { display:none; }
 
   /* 4. Sidebar active tab typing cursor — brighter */
   .sidebar-item.active::after {
@@ -931,7 +905,6 @@
 <!-- ambient page fx -->
 <div id="vignette"></div>
 <div id="grid-bg"></div>
-<div id="ambient-glow"></div>
 <div id="scanline-sweep"></div>
 <div class="data-particle" style="left:5%;--dur:12s;animation-delay:0s"></div>
 <div class="data-particle" style="left:13%;--dur:15s;animation-delay:2s"></div>
@@ -2092,8 +2065,6 @@ function closeTutModal() {
 </div>
 
 <!-- RADAR WIDGET -->
-<!-- terminal readout bottom-left -->
-<div id="term-readout"></div>
 <!-- glitch lines overlay -->
 <div id="glitch-lines"></div>
 
@@ -2117,50 +2088,6 @@ function closeTutModal() {
 })();
 </script>
 
-<script>
-/* terminal readout typing loop */
-(function(){
-  const lines = [
-    'sys.init        [OK]',
-    'bypass.drv      [OK]',
-    'mem.hook        [OK]',
-    'esp.overlay     [OK]',
-    'aimbot.core     [OK]',
-    'void.exe        [RUNNING]',
-  ];
-  const el = document.getElementById('term-readout');
-  if (!el) return;
-  let li = 0, ci = 0, phase = 'type'; // type | pause | erase
-  const cursor = document.createElement('span');
-  cursor.className = 'tr-cursor';
-  const lineEl = document.createElement('span');
-  lineEl.className = 'tr-line';
-  el.appendChild(lineEl);
-  el.appendChild(cursor);
-  let history = [];
-
-  function tick() {
-    if (phase === 'type') {
-      lineEl.textContent = lines[li].slice(0, ++ci);
-      if (ci >= lines[li].length) { phase = 'pause'; setTimeout(tick, 900); return; }
-      setTimeout(tick, 55 + Math.random()*40);
-    } else if (phase === 'pause') {
-      // commit line to history, start next
-      const h = document.createElement('span');
-      h.className = 'tr-line';
-      h.textContent = lines[li];
-      el.insertBefore(h, lineEl);
-      history.push(h);
-      if (history.length > 5) { const old = history.shift(); old.remove(); }
-      li = (li + 1) % lines.length;
-      ci = 0; lineEl.textContent = '';
-      phase = 'type';
-      setTimeout(tick, 400);
-    }
-  }
-  setTimeout(tick, 1200);
-})();
-</script>
 
 </body>
 </html>
