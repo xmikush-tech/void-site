@@ -2087,5 +2087,56 @@ function closeTutModal() {
   <div class="radar-label" data-i18n="radarLabel">RADAR</div>
 </div>
 
+<canvas id="matrix-cv" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.18;"></canvas>
+
+<script>
+(function(){
+  const cv = document.getElementById('matrix-cv');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+
+  const CHARS = '0123456789ABCDEF∅⊘◈⬡⬟▲△◆◇⬢VOIDVOIDVOID';
+  const COL_W = 18;
+  let cols, drops;
+
+  function init(){
+    cv.width  = window.innerWidth;
+    cv.height = window.innerHeight;
+    cols  = Math.floor(cv.width / COL_W);
+    drops = Array.from({length: cols}, () => Math.random() * -cv.height / 14);
+  }
+  init();
+  window.addEventListener('resize', init);
+
+  function draw(){
+    /* fade trail */
+    ctx.fillStyle = 'rgba(0,0,0,0.08)';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+
+    const H = cv.height;
+    for(let i = 0; i < cols; i++){
+      const y = drops[i] * 14;
+
+      /* head char — brighter */
+      ctx.font = '13px "JetBrains Mono", monospace';
+      ctx.fillStyle = 'rgba(210,214,224,0.9)';
+      ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * COL_W, y);
+
+      /* body chars — dimmer */
+      ctx.fillStyle = 'rgba(160,165,180,0.35)';
+      ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * COL_W, y - 14);
+      ctx.fillStyle = 'rgba(120,125,140,0.18)';
+      ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * COL_W, y - 28);
+
+      /* reset column randomly after passing bottom */
+      if(y > H && Math.random() > 0.975) drops[i] = 0;
+      drops[i] += 0.35 + Math.random() * 0.25;
+    }
+  }
+
+  setInterval(draw, 55);
+})();
+</script>
+
 </body>
 </html>
