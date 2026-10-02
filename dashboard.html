@@ -680,9 +680,21 @@
       padding: 6px 2px;
       -webkit-tap-highlight-color: transparent;
     }
-    #mobile-nav .mnav-btn .mnav-icon { font-size: 17px; line-height: 1; }
+    #mobile-nav .mnav-btn .mnav-icon {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.35;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+      transition: opacity 0.2s, box-shadow 0.2s;
+    }
     #mobile-nav .mnav-btn.active { color: #f5f5f5; }
-    #mobile-nav .mnav-btn.active .mnav-icon { filter: brightness(1.4); }
+    #mobile-nav .mnav-btn.active .mnav-icon {
+      opacity: 1;
+      box-shadow: 0 0 8px rgba(220,222,230,0.5);
+    }
   }
 
   /* ── TRANSLATOR ── */
@@ -2224,19 +2236,19 @@ function closeTutModal() {
 <!-- MOBILE BOTTOM NAV -->
 <nav id="mobile-nav" aria-label="Mobile navigation">
   <button class="mnav-btn active" id="mn-overview" onclick="switchTab('overview')">
-    <span class="mnav-icon">⚙️</span>Overview
+    <img class="mnav-icon" src="bh-icon.jpg" alt="">Overview
   </button>
   <button class="mnav-btn" id="mn-redeemed" onclick="switchTab('redeemed')">
-    <span class="mnav-icon">🧲</span>Redeem
+    <img class="mnav-icon" src="bh-icon.jpg" alt="">Redeem
   </button>
   <button class="mnav-btn" id="mn-keys" onclick="switchTab('keys')">
-    <span class="mnav-icon">⭐</span>Keys
+    <img class="mnav-icon" src="bh-icon.jpg" alt="">Keys
   </button>
   <button class="mnav-btn" id="mn-products" onclick="switchTab('products')">
-    <span class="mnav-icon">🛒</span>Products
+    <img class="mnav-icon" src="bh-icon.jpg" alt="">Products
   </button>
   <button class="mnav-btn" id="mn-tutorials" onclick="switchTab('tutorials')">
-    <span class="mnav-icon">🎤</span>Tuts
+    <img class="mnav-icon" src="bh-icon.jpg" alt="">Tuts
   </button>
 </nav>
 
