@@ -646,8 +646,16 @@
     /* cards full width */
     .dash-card, .lic-card, .key-row { width: 100%; box-sizing: border-box; }
 
-    /* products grid */
-    .prod-grid { grid-template-columns: 1fr !important; }
+    /* products: compact on mobile */
+    .prod-grid { grid-template-columns: 1fr !important; gap: 12px; }
+    .prod-header { margin-bottom: 16px; }
+    .prod-header h1 { font-size: 20px; letter-spacing: 0px; }
+    .prod-header p { font-size: 11px; }
+    .prod-card-img { aspect-ratio: 16/9 !important; }
+    .prod-card-body { padding: 10px 12px 12px; }
+    .prod-card-name { font-size: 13px; margin-bottom: 7px; }
+    .prod-buy-btn { font-size: 11px; padding: 7px 0; border-radius: 7px; }
+    .prod-coming-label { font-size: 11px; padding: 7px 0; }
 
     /* lang dropdown stays usable */
     .lang-dropdown { right: 14px; }
