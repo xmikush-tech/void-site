@@ -1072,7 +1072,7 @@
         </div>
         <div class="vg-eyebrow">Void Dashboard</div>
         <div class="vg-title">Authenticate to continue</div>
-        <div class="vg-sub">Link your Discord account to access your license, manage your HWID, and launch Void.</div>
+        <div class="vg-sub" data-i18n="linkDiscord">Link your Discord account to access your license, manage your HWID, and launch Void.</div>
         <div class="vg-features">
           <div class="vg-feature">
             <div class="vg-feature-dot green">&#9679;</div>
@@ -1125,7 +1125,7 @@
           <!-- Keys section -->
           <div id="licKeysSection" style="display:none">
           <div class="lic-keys-title" style="margin-top:24px">
-            <span>LICENSE KEYS</span>
+            <span data-i18n="licenseKeys">LICENSE KEYS</span>
           </div>
           <div class="lic-key-row">
             <span class="lic-key-badge">FIVEM</span>
@@ -1147,11 +1147,11 @@
             <div class="ov-avatar" id="ovAvatar">?</div>
             <div class="ov-meta">
               <div class="ov-meta-row">
-                <span class="ov-meta-label">Account</span>
+                <span class="ov-meta-label" data-i18n="account">Account</span>
                 <span class="ov-meta-val" id="ovMetaUser">—</span>
               </div>
               <div class="ov-meta-row">
-                <span class="ov-meta-label">Discord ID</span>
+                <span class="ov-meta-label" data-i18n="discordId">Discord ID</span>
                 <span class="ov-meta-val discord-id" id="ovMetaDiscord">—</span>
               </div>
             </div>
@@ -1381,7 +1381,7 @@
     <div id="productsBox">
       <div class="prod-header">
         <h1>Products</h1>
-        <p>Get a new license — instant delivery to your email</p>
+        <p data-i18n="prodSubtitle">Get a new license — instant delivery to your email</p>
       </div>
       <div class="prod-grid">
 
@@ -1579,7 +1579,7 @@
 
         <!-- RESET HWID -->
         <div class="hwid-card">
-          <div class="hwid-card-title">Reset HWID</div>
+          <div class="hwid-card-title" data-i18n="resetHwid">Reset HWID</div>
           <div class="hwid-card-sub">Unlink your current device from your license</div>
 
           <select class="hwid-select" id="hwidKeySelect" style="display:none">
@@ -1588,7 +1588,7 @@
 
           <div class="hwid-meta">
             <div class="hwid-meta-row">
-              <span class="hwid-meta-label">Device Status</span>
+              <span class="hwid-meta-label" data-i18n="deviceStatus">Device Status</span>
               <span class="hwid-meta-val" id="hwidDeviceStatus">—</span>
             </div>
             <div class="hwid-meta-row">
@@ -1609,7 +1609,7 @@
 
         <!-- HWID COOLDOWN -->
         <div class="hwid-card">
-          <div class="hwid-card-title">HWID Reset Cooldown</div>
+          <div class="hwid-card-title" data-i18n="hwidCooldown">HWID Reset Cooldown</div>
           <div class="hwid-card-sub">Keys locked for reset — waiting cooldown period</div>
           <div class="cooldown-empty">
             <div class="cooldown-check">&#9989;</div>
@@ -1633,12 +1633,18 @@ let currentUser = null;
 let currentLang = localStorage.getItem('void_lang') || 'en';
 
 const translations = {
-  en: { welcomeBack:'Welcome back to your Void dashboard', overview:'Overview', redeem:'Redeem', keySettings:'Key Settings', products:'Products', tutorials:'Tutorials', resources:'Resources', redeemKey:'🔑 Redeem Key', buyLicense:'🛒 Buy License', logout:'↩ Logout', cmdHint:'Copy this Command and put in CMD', copyCmd:'Copy Command', radarLabel:'RADAR', webPanel:'Web Panel', webPanelSub:'Control your cheat from your phone on the same WiFi', panelAddress:'PANEL ADDRESS', openPanel:'Open Web Panel →' },
-  it: { welcomeBack:'Bentornato nella tua dashboard Void', overview:'Panoramica', redeem:'Riscatta', keySettings:'Impostazioni Chiave', products:'Prodotti', tutorials:'Tutorial', resources:'Risorse', redeemKey:'🔑 Riscatta Chiave', buyLicense:'🛒 Acquista Licenza', logout:'↩ Esci', cmdHint:'Copia questo Comando e mettilo nel CMD', copyCmd:'Copia Comando', radarLabel:'RADAR', webPanel:'Web Panel', webPanelSub:'Controlla il tuo cheat dallo smartphone sulla stessa WiFi', panelAddress:'INDIRIZZO PANNELLO', openPanel:'Apri Web Panel →' },
-  pt: { welcomeBack:'Bem-vindo de volta ao seu painel Void', overview:'Visão Geral', redeem:'Resgatar', keySettings:'Config. de Chave', products:'Produtos', tutorials:'Tutoriais', resources:'Recursos', redeemKey:'🔑 Resgatar Chave', buyLicense:'🛒 Comprar Licença', logout:'↩ Sair', cmdHint:'Copie este Comando e cole no CMD', copyCmd:'Copiar Comando', radarLabel:'RADAR', webPanel:'Web Panel', webPanelSub:'Controle seu cheat pelo celular na mesma rede WiFi', panelAddress:'ENDEREÇO DO PAINEL', openPanel:'Abrir Web Panel →' },
-  fr: { welcomeBack:'Bienvenue sur votre tableau de bord Void', overview:'Aperçu', redeem:'Racheter', keySettings:'Paramètres Clé', products:'Produits', tutorials:'Tutoriels', resources:'Ressources', redeemKey:'🔑 Racheter Clé', buyLicense:'🛒 Acheter Licence', logout:'↩ Déconnexion', cmdHint:'Copiez cette Commande et mettez dans CMD', copyCmd:'Copier Commande', radarLabel:'RADAR', webPanel:'Web Panel', webPanelSub:'Contrôlez votre cheat depuis votre téléphone sur le même WiFi', panelAddress:'ADRESSE DU PANNEAU', openPanel:'Ouvrir le Web Panel →' },
-  de: { welcomeBack:'Willkommen zurück in deinem Void Dashboard', overview:'Übersicht', redeem:'Einlösen', keySettings:'Schlüssel-Einst.', products:'Produkte', tutorials:'Anleitungen', resources:'Ressourcen', redeemKey:'🔑 Schlüssel Einlösen', buyLicense:'🛒 Lizenz Kaufen', logout:'↩ Abmelden', cmdHint:'Diesen Befehl kopieren und in CMD einfügen', copyCmd:'Befehl Kopieren', radarLabel:'RADAR', webPanel:'Web Panel', webPanelSub:'Steuere deinen Cheat vom Handy im selben WLAN', panelAddress:'PANEL-ADRESSE', openPanel:'Web Panel öffnen →' },
-  es: { welcomeBack:'Bienvenido a tu panel de control Void', overview:'Resumen', redeem:'Canjear', keySettings:'Config. de Clave', products:'Productos', tutorials:'Tutoriales', resources:'Recursos', redeemKey:'🔑 Canjear Clave', buyLicense:'🛒 Comprar Licencia', logout:'↩ Cerrar Sesión', cmdHint:'Copia este Comando y ponlo en CMD', copyCmd:'Copiar Comando', radarLabel:'RADAR', webPanel:'Web Panel', webPanelSub:'Controla tu cheat desde el móvil en el mismo WiFi', panelAddress:'DIRECCIÓN DEL PANEL', openPanel:'Abrir Web Panel →' },
+  en: { welcomeBack:'Welcome back to your Void dashboard', overview:'Overview', redeem:'Redeem', keySettings:'Key Settings', products:'Products', tutorials:'Tutorials', resources:'Resources', redeemKey:'🔑 Redeem Key', buyLicense:'🛒 Buy License', logout:'↩ Logout', cmdHint:'Copy this Command and put in CMD', copyCmd:'Copy Command', radarLabel:'RADAR', webPanel:'Web Panel', webPanelSub:'Control your cheat from your phone on the same WiFi', panelAddress:'PANEL ADDRESS', openPanel:'Open Web Panel →',
+    licenseKeys:'LICENSE KEYS', account:'Account', discordId:'Discord ID', resetHwid:'Reset HWID', deviceStatus:'Device Status', hwidCooldown:'HWID Reset Cooldown', prodSubtitle:'Get a new license — instant delivery to your email', redeemSectionTitle:'Redeem Key', linkDiscord:'Link your Discord account to access your license, manage your HWID, and launch Void.' },
+  it: { welcomeBack:'Bentornato nella tua dashboard Void', overview:'Panoramica', redeem:'Riscatta', keySettings:'Impostazioni Chiave', products:'Prodotti', tutorials:'Tutorial', resources:'Risorse', redeemKey:'🔑 Riscatta Chiave', buyLicense:'🛒 Acquista Licenza', logout:'↩ Esci', cmdHint:'Copia questo Comando e mettilo nel CMD', copyCmd:'Copia Comando', radarLabel:'RADAR', webPanel:'Web Panel', webPanelSub:'Controlla il tuo cheat dallo smartphone sulla stessa WiFi', panelAddress:'INDIRIZZO PANNELLO', openPanel:'Apri Web Panel →',
+    licenseKeys:'CHIAVI LICENZA', account:'Account', discordId:'ID Discord', resetHwid:'Reset HWID', deviceStatus:'Stato Dispositivo', hwidCooldown:'Cooldown Reset HWID', prodSubtitle:'Ottieni una nuova licenza — consegna immediata via email', redeemSectionTitle:'Riscatta Chiave', linkDiscord:'Collega il tuo account Discord per accedere alla licenza, gestire l\'HWID e avviare Void.' },
+  pt: { welcomeBack:'Bem-vindo de volta ao seu painel Void', overview:'Visão Geral', redeem:'Resgatar', keySettings:'Config. de Chave', products:'Produtos', tutorials:'Tutoriais', resources:'Recursos', redeemKey:'🔑 Resgatar Chave', buyLicense:'🛒 Comprar Licença', logout:'↩ Sair', cmdHint:'Copie este Comando e cole no CMD', copyCmd:'Copiar Comando', radarLabel:'RADAR', webPanel:'Web Panel', webPanelSub:'Controle seu cheat pelo celular na mesma rede WiFi', panelAddress:'ENDEREÇO DO PAINEL', openPanel:'Abrir Web Panel →',
+    licenseKeys:'CHAVES DE LICENÇA', account:'Conta', discordId:'ID do Discord', resetHwid:'Resetar HWID', deviceStatus:'Status do Dispositivo', hwidCooldown:'Recarga Reset HWID', prodSubtitle:'Obtenha uma nova licença — entrega imediata por e-mail', redeemSectionTitle:'Resgatar Chave', linkDiscord:'Vincule sua conta Discord para acessar sua licença, gerenciar seu HWID e iniciar o Void.' },
+  fr: { welcomeBack:'Bienvenue sur votre tableau de bord Void', overview:'Aperçu', redeem:'Racheter', keySettings:'Paramètres Clé', products:'Produits', tutorials:'Tutoriels', resources:'Ressources', redeemKey:'🔑 Racheter Clé', buyLicense:'🛒 Acheter Licence', logout:'↩ Déconnexion', cmdHint:'Copiez cette Commande et mettez dans CMD', copyCmd:'Copier Commande', radarLabel:'RADAR', webPanel:'Web Panel', webPanelSub:'Contrôlez votre cheat depuis votre téléphone sur le même WiFi', panelAddress:'ADRESSE DU PANNEAU', openPanel:'Ouvrir le Web Panel →',
+    licenseKeys:'CLÉS DE LICENCE', account:'Compte', discordId:'ID Discord', resetHwid:'Réinitialiser HWID', deviceStatus:'Statut Appareil', hwidCooldown:'Délai Reset HWID', prodSubtitle:'Obtenez une nouvelle licence — livraison immédiate par email', redeemSectionTitle:'Racheter la Clé', linkDiscord:'Liez votre compte Discord pour accéder à votre licence, gérer votre HWID et lancer Void.' },
+  de: { welcomeBack:'Willkommen zurück in deinem Void Dashboard', overview:'Übersicht', redeem:'Einlösen', keySettings:'Schlüssel-Einst.', products:'Produkte', tutorials:'Anleitungen', resources:'Ressourcen', redeemKey:'🔑 Schlüssel Einlösen', buyLicense:'🛒 Lizenz Kaufen', logout:'↩ Abmelden', cmdHint:'Diesen Befehl kopieren und in CMD einfügen', copyCmd:'Befehl Kopieren', radarLabel:'RADAR', webPanel:'Web Panel', webPanelSub:'Steuere deinen Cheat vom Handy im selben WLAN', panelAddress:'PANEL-ADRESSE', openPanel:'Web Panel öffnen →',
+    licenseKeys:'LIZENZSCHLÜSSEL', account:'Konto', discordId:'Discord-ID', resetHwid:'HWID Zurücksetzen', deviceStatus:'Gerätestatus', hwidCooldown:'HWID-Reset Abklingzeit', prodSubtitle:'Neue Lizenz erhalten — sofortige Lieferung per E-Mail', redeemSectionTitle:'Schlüssel Einlösen', linkDiscord:'Verknüpfe dein Discord-Konto, um auf deine Lizenz zuzugreifen, deine HWID zu verwalten und Void zu starten.' },
+  es: { welcomeBack:'Bienvenido a tu panel de control Void', overview:'Resumen', redeem:'Canjear', keySettings:'Config. de Clave', products:'Productos', tutorials:'Tutoriales', resources:'Recursos', redeemKey:'🔑 Canjear Clave', buyLicense:'🛒 Comprar Licencia', logout:'↩ Cerrar Sesión', cmdHint:'Copia este Comando y ponlo en CMD', copyCmd:'Copiar Comando', radarLabel:'RADAR', webPanel:'Web Panel', webPanelSub:'Controla tu cheat desde el móvil en el mismo WiFi', panelAddress:'DIRECCIÓN DEL PANEL', openPanel:'Abrir Web Panel →',
+    licenseKeys:'CLAVES DE LICENCIA', account:'Cuenta', discordId:'ID de Discord', resetHwid:'Restablecer HWID', deviceStatus:'Estado del Dispositivo', hwidCooldown:'Espera Reset HWID', prodSubtitle:'Obtén una nueva licencia — entrega inmediata por email', redeemSectionTitle:'Canjear Clave', linkDiscord:'Vincula tu cuenta de Discord para acceder a tu licencia, gestionar tu HWID y lanzar Void.' },
 };
 
 function applyLang(lang) {
