@@ -659,18 +659,11 @@
     .prod-buy-btn { font-size: 11px; padding: 7px 0; border-radius: 7px; }
     .prod-coming-label { font-size: 11px; padding: 7px 0; }
 
-    /* lang dropdown: mobile sheet under the nav */
+    /* lang dropdown: full-width on mobile */
     .lang-dropdown {
-      position: fixed !important;
-      top: 60px !important;
       left: 8px !important;
       right: 8px !important;
-      width: auto !important;
       min-width: unset !important;
-      max-width: unset !important;
-      max-height: calc(100vh - 80px) !important;
-      overflow-y: auto !important;
-      border-radius: 12px !important;
     }
 
     /* push main content up so it doesn't hide behind bottom nav */
@@ -1030,15 +1023,17 @@
       <span id="langFlag">🇬🇧</span> <span id="langName">English</span>
       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
     </button>
-    <div class="lang-dropdown" id="langDropdown">
-      <button class="lang-option active" onclick="setLang('en','🇬🇧','English')">🇬🇧 &nbsp;English</button>
-      <button class="lang-option" onclick="setLang('it','🇮🇹','Italiano')">🇮🇹 &nbsp;Italiano</button>
-      <button class="lang-option" onclick="setLang('pt','🇧🇷','Português')">🇧🇷 &nbsp;Português</button>
-      <button class="lang-option" onclick="setLang('fr','🇫🇷','Français')">🇫🇷 &nbsp;Français</button>
-      <button class="lang-option" onclick="setLang('de','🇩🇪','Deutsch')">🇩🇪 &nbsp;Deutsch</button>
-      <button class="lang-option" onclick="setLang('es','🇪🇸','Español')">🇪🇸 &nbsp;Español</button>
-    </div>
   </div>
+</div>
+
+<!-- LANG DROPDOWN — outside nav so overflow:hidden doesn't clip it -->
+<div class="lang-dropdown" id="langDropdown">
+  <button class="lang-option active" onclick="setLang('en','🇬🇧','English')">🇬🇧 &nbsp;English</button>
+  <button class="lang-option" onclick="setLang('it','🇮🇹','Italiano')">🇮🇹 &nbsp;Italiano</button>
+  <button class="lang-option" onclick="setLang('pt','🇧🇷','Português')">🇧🇷 &nbsp;Português</button>
+  <button class="lang-option" onclick="setLang('fr','🇫🇷','Français')">🇫🇷 &nbsp;Français</button>
+  <button class="lang-option" onclick="setLang('de','🇩🇪','Deutsch')">🇩🇪 &nbsp;Deutsch</button>
+  <button class="lang-option" onclick="setLang('es','🇪🇸','Español')">🇪🇸 &nbsp;Español</button>
 </div>
 
 <div class="layout">
