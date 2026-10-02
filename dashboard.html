@@ -648,7 +648,42 @@
 
     /* lang dropdown stays usable */
     .lang-dropdown { right: 14px; }
+
+    /* push main content up so it doesn't hide behind bottom nav */
+    .main { padding-bottom: 80px; }
+
+    /* mobile bottom tab bar */
+    #mobile-nav {
+      display: flex;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
+      background: rgba(0,0,0,0.96);
+      border-top: 1px solid #1a1a1a;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      height: 62px;
+      align-items: stretch;
+      justify-content: space-around;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    #mobile-nav .mnav-btn {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px;
+      background: none; border: none; cursor: pointer;
+      color: #444;
+      font-family: 'Inter', sans-serif;
+      font-size: 9px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+      transition: color 0.2s;
+      padding: 6px 2px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #mobile-nav .mnav-btn .mnav-icon { font-size: 17px; line-height: 1; }
+    #mobile-nav .mnav-btn.active { color: #f5f5f5; }
+    #mobile-nav .mnav-btn.active .mnav-icon { filter: brightness(1.4); }
   }
+
+  /* hide mobile bottom nav on desktop */
+  #mobile-nav { display: none; }
 
   /* ── TRANSLATOR ── */
   .lang-selector { position:relative; margin-left:auto; }
@@ -1630,6 +1665,10 @@ function switchTab(tab) {
     const el = document.getElementById(id);
     if (el) el.classList.remove('active');
   });
+  ['mn-overview','mn-redeemed','mn-keys','mn-products','mn-tutorials'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+  });
 
   function showBox(id) {
     const el = document.getElementById(id);
@@ -1653,25 +1692,35 @@ function switchTab(tab) {
     });
   }
 
+  function activateMnav(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('active');
+  }
   if (tab === 'overview') {
     showBox('overviewBox');
     document.getElementById('sb-overview').classList.add('active');
+    activateMnav('mn-overview');
   } else if (tab === 'redeemed') {
     showBox('redeemedBox');
     document.getElementById('sb-redeemed').classList.add('active');
+    activateMnav('mn-redeemed');
     renderRedeemedKeys();
   } else if (tab === 'products') {
     showBox('productsBox');
     document.getElementById('sb-products').classList.add('active');
+    activateMnav('mn-products');
   } else if (tab === 'tutorials') {
     showBox('tutorialsBox');
     document.getElementById('sb-tutorials').classList.add('active');
+    activateMnav('mn-tutorials');
   } else if (tab === 'webpanel') {
     showBox('webpanelBox');
     document.getElementById('sb-webpanel').classList.add('active');
+    activateMnav('mn-tutorials');
   } else {
     showBox('keysBox');
     document.getElementById('sb-keys').classList.add('active');
+    activateMnav('mn-keys');
     populateHwidSelect();
   }
 }
@@ -2171,6 +2220,25 @@ function closeTutModal() {
   setInterval(draw, 55);
 })();
 </script>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav id="mobile-nav" aria-label="Mobile navigation">
+  <button class="mnav-btn active" id="mn-overview" onclick="switchTab('overview')">
+    <span class="mnav-icon">⚙️</span>Overview
+  </button>
+  <button class="mnav-btn" id="mn-redeemed" onclick="switchTab('redeemed')">
+    <span class="mnav-icon">🧲</span>Redeem
+  </button>
+  <button class="mnav-btn" id="mn-keys" onclick="switchTab('keys')">
+    <span class="mnav-icon">⭐</span>Keys
+  </button>
+  <button class="mnav-btn" id="mn-products" onclick="switchTab('products')">
+    <span class="mnav-icon">🛒</span>Products
+  </button>
+  <button class="mnav-btn" id="mn-tutorials" onclick="switchTab('tutorials')">
+    <span class="mnav-icon">🎤</span>Tuts
+  </button>
+</nav>
 
 </body>
 </html>
