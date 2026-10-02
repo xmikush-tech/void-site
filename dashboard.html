@@ -657,12 +657,12 @@
     .prod-buy-btn { font-size: 11px; padding: 7px 0; border-radius: 7px; }
     .prod-coming-label { font-size: 11px; padding: 7px 0; }
 
-    /* lang dropdown: fix overflow on mobile */
+    /* lang dropdown: aligned to right, no overflow */
     .lang-dropdown {
       right: 8px !important;
-      left: 8px !important;
-      min-width: unset !important;
-      width: auto !important;
+      left: auto !important;
+      min-width: 140px !important;
+      max-width: calc(100vw - 16px) !important;
     }
 
     /* push main content up so it doesn't hide behind bottom nav */
