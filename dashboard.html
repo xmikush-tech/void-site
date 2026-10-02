@@ -38,7 +38,8 @@
     height: 60px; display: flex; align-items: center;
     border-bottom: 1px solid var(--border);
     padding: 0 28px; gap: 16px; flex-shrink: 0;
-    position: relative; overflow: hidden;
+    position: relative; overflow: hidden; z-index: 1;
+    background: #000;
   }
   .nav-logo {
     display: flex; align-items: center; gap: 0px;
@@ -75,7 +76,7 @@
   .nav-back:hover { color: var(--text); }
 
   /* ── LAYOUT ── */
-  .layout { display: flex; flex: 1; }
+  .layout { display: flex; flex: 1; position: relative; z-index: 1; }
 
   /* ── SIDEBAR ── */
   .sidebar {
@@ -2087,7 +2088,7 @@ function closeTutModal() {
   <div class="radar-label" data-i18n="radarLabel">RADAR</div>
 </div>
 
-<canvas id="matrix-cv" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.18;"></canvas>
+<canvas id="matrix-cv" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:0.22;"></canvas>
 
 <script>
 (function(){
@@ -2117,16 +2118,20 @@ function closeTutModal() {
     for(let i = 0; i < cols; i++){
       const y = drops[i] * 14;
 
-      /* head char — brighter */
+      /* head char — bright silver */
       ctx.font = '13px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(210,214,224,0.9)';
+      ctx.fillStyle = 'rgba(220,222,230,0.95)';
       ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * COL_W, y);
 
-      /* body chars — dimmer */
-      ctx.fillStyle = 'rgba(160,165,180,0.35)';
+      /* trail 1 */
+      ctx.fillStyle = 'rgba(180,184,196,0.4)';
       ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * COL_W, y - 14);
-      ctx.fillStyle = 'rgba(120,125,140,0.18)';
+      /* trail 2 */
+      ctx.fillStyle = 'rgba(140,145,158,0.2)';
       ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * COL_W, y - 28);
+      /* trail 3 */
+      ctx.fillStyle = 'rgba(100,105,118,0.08)';
+      ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * COL_W, y - 42);
 
       /* reset column randomly after passing bottom */
       if(y > H && Math.random() > 0.975) drops[i] = 0;
