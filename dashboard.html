@@ -98,6 +98,8 @@
   .sidebar-item.active { color: var(--text); background: rgba(255,255,255,0.05); border-right-color: var(--silver); text-shadow:0 0 12px rgba(200,204,216,0.4); }
   .sidebar-item.active .sidebar-icon { filter:drop-shadow(0 0 4px rgba(200,204,216,0.5)); }
   .sidebar-icon { font-size: 15px; opacity: 0.7; width: 18px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sidebar-icon img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; opacity: 0.45; transition: opacity 0.2s, box-shadow 0.2s; display: block; }
+  .sidebar-item.active .sidebar-icon img { opacity: 1; box-shadow: 0 0 6px rgba(220,222,230,0.5); }
 
   /* ── MAIN ── */
   .main { flex: 1; padding: 40px; overflow-y: auto; }
@@ -1038,23 +1040,23 @@
   <!-- SIDEBAR -->
   <div class="sidebar">
     <a class="sidebar-item" id="sb-overview" onclick="switchTab('overview')" href="#">
-      <span class="sidebar-icon" style="filter:grayscale(1);">&#9881;&#65039;</span> <span data-i18n="overview">Overview</span>
+      <span class="sidebar-icon"><img src="bh-icon.jpg" alt=""></span> <span data-i18n="overview">Overview</span>
     </a>
     <a class="sidebar-item" id="sb-redeemed" onclick="switchTab('redeemed')" href="#">
-      <span class="sidebar-icon" style="filter:grayscale(1);">&#129534;</span> <span data-i18n="redeem">Redeem</span>
+      <span class="sidebar-icon"><img src="bh-icon.jpg" alt=""></span> <span data-i18n="redeem">Redeem</span>
     </a>
     <a class="sidebar-item" id="sb-keys" onclick="switchTab('keys')" href="#">
-      <span class="sidebar-icon" style="filter:grayscale(1);">&#11088;</span> <span data-i18n="keySettings">Key Settings</span>
+      <span class="sidebar-icon"><img src="bh-icon.jpg" alt=""></span> <span data-i18n="keySettings">Key Settings</span>
     </a>
     <a class="sidebar-item" id="sb-products" onclick="switchTab('products')" href="#">
-      <span class="sidebar-icon">&#128722;</span> <span data-i18n="products">Products</span>
+      <span class="sidebar-icon"><img src="bh-icon.jpg" alt=""></span> <span data-i18n="products">Products</span>
     </a>
     <div style="padding:18px 20px 6px;font-size:10px;font-weight:800;letter-spacing:2px;color:#2a2a2a;text-transform:uppercase" data-i18n="resources">Resources</div>
     <a class="sidebar-item" id="sb-tutorials" onclick="switchTab('tutorials')" href="#">
-      <span class="sidebar-icon" style="filter:grayscale(1);">&#127908;</span> <span data-i18n="tutorials">Tutorials</span>
+      <span class="sidebar-icon"><img src="bh-icon.jpg" alt=""></span> <span data-i18n="tutorials">Tutorials</span>
     </a>
     <a class="sidebar-item" id="sb-webpanel" onclick="switchTab('webpanel')" href="#">
-      <span class="sidebar-icon">&#128225;</span> <span data-i18n="webPanel">Web Panel</span>
+      <span class="sidebar-icon"><img src="bh-icon.jpg" alt=""></span> <span data-i18n="webPanel">Web Panel</span>
     </a>
   </div>
 
