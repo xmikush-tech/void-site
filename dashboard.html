@@ -659,12 +659,18 @@
     .prod-buy-btn { font-size: 11px; padding: 7px 0; border-radius: 7px; }
     .prod-coming-label { font-size: 11px; padding: 7px 0; }
 
-    /* lang dropdown: aligned to right, no overflow */
+    /* lang dropdown: mobile sheet under the nav */
     .lang-dropdown {
+      position: fixed !important;
+      top: 60px !important;
+      left: 8px !important;
       right: 8px !important;
-      left: auto !important;
-      min-width: 140px !important;
-      max-width: calc(100vw - 16px) !important;
+      width: auto !important;
+      min-width: unset !important;
+      max-width: unset !important;
+      max-height: calc(100vh - 80px) !important;
+      overflow-y: auto !important;
+      border-radius: 12px !important;
     }
 
     /* push main content up so it doesn't hide behind bottom nav */
