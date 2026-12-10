@@ -1167,8 +1167,8 @@
               <div class="ov-licenses-label">Active Licenses</div>
             </div>
             <div class="ov-divider"></div>
-            <button class="ov-btn" onclick="switchTab('keys')" data-i18n="redeemKey"> Redeem Key</button>
-            <a class="ov-btn" href="index.html#products" data-i18n="buyLicense"> Buy License</a>
+            <button class="ov-btn" onclick="switchTab('keys')" data-i18n="redeemKey">Redeem Key</button>
+            <a class="ov-btn" href="index.html#products" data-i18n="buyLicense">Buy License</a>
             <button class="ov-btn ov-btn-danger" onclick="doLogout()" data-i18n="logout">&#8617; Logout</button>
           </div>
         </div>
@@ -1523,7 +1523,7 @@
     <!-- ADMIN PANEL -->
     <div id="adminBox" style="display:none">
       <div class="page-title">ADMIN PANEL</div>
-      <div class="page-sub">Manage all users, keys and licenses</div>
+      
 
       <!-- auth gate -->
       <div id="adminGate" style="margin-top:22px;max-width:420px">
@@ -1668,7 +1668,6 @@
       <div class="ks-section">
         <div class="ks-card">
           <div class="ks-card-header">
-            <div class="ks-icon"></div>
             <div>
               <div class="ks-card-title">Redeem Key</div>
               <div class="ks-card-sub">Link a license key to your Discord account</div>
@@ -1677,8 +1676,7 @@
           <div class="ks-body">
             <div class="redeem-row">
               <input class="redeem-input" id="redeemInput" placeholder="Enter your license key..." autocomplete="off" spellcheck="false">
-              <button class="btn-redeem" id="redeemBtn" onclick="doRedeem()">
-                 Redeem
+              <button class="btn-redeem" id="redeemBtn" onclick="doRedeem()">Redeem
               </button>
             </div>
             <div class="error-msg" id="redeemMsg"></div>
@@ -1724,7 +1722,7 @@
           <div class="hwid-card-title" data-i18n="hwidCooldown">HWID Reset Cooldown</div>
           <div class="hwid-card-sub">Keys locked for reset — waiting cooldown period</div>
           <div class="cooldown-empty">
-            <div class="cooldown-check">&#9989;</div>
+            <div class="cooldown-check" style="font-size:22px;color:rgba(100,220,120,0.7)">&#10003;</div>
             <span>No keys in cooldown right now</span>
           </div>
         </div>
@@ -2146,7 +2144,7 @@ async function doRedeem() {
       loadDashboard();
     }
   } catch { showMsg(msgEl, 'Connection failed', 'red'); }
-  btn.classList.remove('loading'); btn.innerHTML = ' Redeem';
+  btn.classList.remove('loading'); btn.innerHTML = 'Redeem';
 }
 
 async function doHwidReset() {
