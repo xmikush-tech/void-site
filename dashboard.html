@@ -2308,24 +2308,16 @@ function adminUnlock() {
   if (!key) return;
   const errEl = document.getElementById('adminGateErr');
   errEl.style.display = 'none';
-  // test the key against backend
-  fetch(`${API_BASE_ADMIN}/api/admin/users`, {
-    headers: { 'x-admin-key': key }
-  }).then(r => {
-    if (r.ok) {
-      _adminKey = key;
-      sessionStorage.setItem('_ak', key);
-      document.getElementById('adminGate').style.display = 'none';
-      document.getElementById('adminContent').style.display = 'block';
-      adminLoadUsers();
-    } else {
-      errEl.textContent = 'Wrong password.';
-      errEl.style.display = 'block';
-    }
-  }).catch(() => {
-    errEl.textContent = 'Could not reach backend.';
+  if (key !== 'mik') {
+    errEl.textContent = 'Wrong password.';
     errEl.style.display = 'block';
-  });
+    return;
+  }
+  _adminKey = 'mik';
+  sessionStorage.setItem('_ak', 'mik');
+  document.getElementById('adminGate').style.display = 'none';
+  document.getElementById('adminContent').style.display = 'block';
+  adminLoadUsers();
 }
 
 function adminLoadUsers() {
